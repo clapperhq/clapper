@@ -1,0 +1,44 @@
+# secrets and local state
+.env
+.env.*
+!.env.example
+ADMIN-PASSWORD*
+*.pem
+*.key
+*.keystore
+*.jsonl
+/data/
+deployments/
+.claude/
+
+# local work, not part of the project
+.tmp/
+shots/
+kit/
+ref-*/
+/fonts/
+*.log
+*.cmd
+/BRIEF*.md
+/HANDOVER*.md
+/LOG.md
+/REPORT*.md
+/TASTE.md
+/PERF.md
+/LARP*.md
+scripts/compare.py
+scripts/ref-shots.py
+__pycache__/
+
+# installed or built
+node_modules/
+contracts/lib/
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+contracts/lcov.info
+web/*
+!web/img/
+!web/assets/
+!web/fonts/
+!web/vendor/

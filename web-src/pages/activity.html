@@ -1,0 +1,15 @@
+<main id="main">
+<div class="wrap">
+  <section class="ahead" aria-labelledby="a-h"><div><h1 id="a-h">Activity</h1><p>Contract events on the local fork, newest first. New ones appear on their own. <a class="src" href="/api/v1/activity">source</a></p></div></section>
+  <div class="bar"><div class="filters" role="group" aria-label="Event">
+    <button class="chip" type="button" data-v="" aria-pressed="true">All</button>
+    <button class="chip" type="button" data-v="staked" aria-pressed="false">Stakes</button>
+    <button class="chip" type="button" data-v="settled" aria-pressed="false">Settled</button>
+    <button class="chip" type="button" data-v="voided" aria-pressed="false">Voids</button>
+    <button class="chip" type="button" data-v="claimed" aria-pressed="false">Claims</button>
+    <button class="chip" type="button" data-v="marketcreated" aria-pressed="false">Opened</button>
+  </div></div>
+  <p class="mono soft mk-count"><span id="a-count" role="status">Loading events</span></p>
+  <div class="panel mk-list" id="a-list"></div>
+</div>
+</main>

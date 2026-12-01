@@ -1,0 +1,24 @@
+{
+  "forge": {
+    "command": "npm run test:forge",
+    "at": "2026-12-01T07:59:22.986Z",
+    "passed": 61,
+    "failed": 0,
+    "skipped": 0,
+    "exit": 0
+  },
+  "npm": {
+    "command": "npm test",
+    "at": "2026-12-01T07:59:30.264Z",
+    "passed": 98,
+    "failed": 0,
+    "exit": 0
+  },
+  "outsider": {
+    "command": "npm run outsider",
+    "at": "2026-12-01T08:03:35.536Z",
+    "passed": 81,
+    "failed": 0,
+    "exit": 0
+  }
+}

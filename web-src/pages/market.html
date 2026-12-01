@@ -1,0 +1,40 @@
+<main id="main">
+<div class="wrap">
+  <section class="mkt-head" aria-labelledby="m-h">
+    <span id="m-tk"></span>
+    <p class="phase mono soft" id="m-meta">Loading the market</p>
+    <h1 id="m-h">One market</h1>
+    <p class="soft" id="m-q"></p>
+    <div class="mkt-em" id="m-em" aria-hidden="true"></div>
+  </section>
+  <div class="cols mkt" id="m-body" hidden>
+    <div class="mkt-main">
+      <section class="panel" aria-label="Pool">
+        <div class="poolhero" id="m-pool"></div>
+        <div class="mkt-nums" id="m-nums"></div>
+      </section>
+      <section class="panel" aria-labelledby="m-ch"><div class="ph"><h2 id="m-ch">Odds history</h2><span class="label">One step per Staked event</span></div><div class="chart" id="m-chart"></div></section>
+      <section class="panel" aria-labelledby="m-sh"><div class="ph"><h2 id="m-sh">Settlement</h2><span class="label">First Chainlink round after the end</span></div><div class="pb-in"><dl class="kv" id="m-settle"></dl></div></section>
+      <section class="panel" aria-labelledby="m-st"><div class="ph"><h2 id="m-st">Stakes</h2><span class="label" id="m-stn"></span></div><div class="scroll-x"><table class="tbl"><thead><tr><th scope="col">Time (UTC)</th><th scope="col">Account</th><th scope="col">Side</th><th scope="col" class="r">Amount</th><th scope="col" class="r">YES after</th></tr></thead><tbody id="m-hist"></tbody></table></div></section>
+    </div>
+    <aside class="mkt-side" aria-label="Your stake">
+      <div class="panel" id="m-stake" hidden>
+        <div class="ph"><h2>Take a side</h2><span class="label" id="s-left"></span></div>
+        <div class="pb-in">
+          <div class="seg" role="group" aria-label="Side"><button type="button" class="y" id="s-yes" aria-pressed="true">YES</button><button type="button" class="n" id="s-no" aria-pressed="false">NO</button></div>
+          <div class="field mt"><label for="s-amt">Stake, USDG</label><input id="s-amt" inputmode="decimal" autocomplete="off" value="10"></div>
+          <div class="quick" role="group" aria-label="Amount"><button class="chip" type="button" data-amt="10">10</button><button class="chip" type="button" data-amt="25">25</button><button class="chip" type="button" data-amt="50">50</button><button class="chip" type="button" data-amt="100">100</button></div>
+          <div class="calcline"><span class="soft" id="s-if">You get, if YES</span><b class="num" id="s-get">.</b></div>
+          <dl class="kv" id="s-prev"></dl>
+          <button class="btn full mt" type="button" id="s-go">Connect wallet</button>
+          <p class="soft" id="s-msg" role="status"></p>
+        </div>
+      </div>
+      <div class="panel" id="m-act" hidden><div class="ph"><h2 id="a-h">Settle</h2></div><div class="pb-in"><p class="soft" id="a-p"></p><button class="btn full" type="button" id="a-go" hidden>Settle</button></div></div>
+      <div class="panel" id="m-mine" hidden><div class="ph"><h2>Your position</h2></div><div class="pb-in"><dl class="kv" id="p-kv"></dl><button class="btn full mt" type="button" id="p-claim" hidden>Claim</button></div></div>
+      <div class="panel"><div class="ph"><h2>How payouts work</h2></div><div class="explain" id="m-how"></div></div>
+      <div class="panel"><div class="ph"><h2>Test USDG</h2></div><div class="pb-in"><p class="soft">The faucet writes 1,000 test USDG and 0.1 test ETH to your account on the local fork. Use a throwaway account.</p><button class="btn ghost full" type="button" id="f-go">Get test USDG</button></div></div>
+    </aside>
+  </div>
+</div>
+</main>

@@ -1,0 +1,106 @@
+<header class="site-head ad-head"><div class="wrap">
+  <a class="brand" href="/" aria-label="Clapper home">{{mark}}{{wordmark}}</a>
+  <dl class="ad-bar mono" aria-label="Live state"><div><dt>RPC</dt><dd id="b-rpc">.</dd></div><div><dt>Fork block</dt><dd id="b-blk">.</dd></div><div><dt>Keeper</dt><dd id="b-keep">.</dd></div><div><dt>UTC</dt><dd id="b-utc">.</dd></div></dl>
+  <div class="head-right"><button class="btn ghost" id="ad-out" type="button">Sign out</button></div>
+</div></header>
+<div class="app">
+<aside class="rail ad-rail"><nav aria-label="Admin">
+  <p class="label">// A Run</p>
+  <a href="#now"><i>01</i><span>Now</span></a><a href="#keeper"><i>02</i><span>Keeper</span></a><a href="#markets"><i>03</i><span>Markets</span></a>
+  <p class="label">// B Site</p>
+  <a href="#settings"><i>04</i><span>Settings</span></a><a href="#board"><i>05</i><span>Status cards</span></a>
+  <p class="label">// C Watch</p>
+  <a href="#reserve"><i>06</i><span>Reserve</span></a><a href="#rpc"><i>07</i><span>RPC</span></a><a href="#assist"><i>08</i><span>Assistant</span></a><a href="#errors"><i>09</i><span>Errors</span></a>
+</nav></aside>
+<main id="main"><div class="wrap">
+  <section class="ahead" aria-labelledby="ad-h"><div><h1 id="ad-h">Operations</h1><p id="ad-label">Reading</p></div><div class="ctas"><a class="textlink" href="/" target="_blank" rel="noopener">Open the site</a><a class="textlink" href="/status" target="_blank" rel="noopener">Public status</a></div></section>
+
+  <section class="ad-sec" id="now" aria-label="Now">
+    <div class="tiles">
+      <div class="tile"><span class="label">Open markets</span><b id="n-open">.</b><span class="sub" id="n-open-s"></span></div>
+      <div class="tile"><span class="label">In live pools</span><b id="n-pool">.</b><span class="sub">test USDG, from fork accounts</span></div>
+      <div class="tile"><span class="label">Fee reserve</span><b id="n-res">.</b><span class="sub" id="n-res-s"></span></div>
+      <div class="tile"><span class="label">Uptime, 24 h</span><b id="n-up">.</b><span class="sub" id="n-up-s"></span></div>
+    </div>
+    <div class="panel ad-up"><div class="pb-in"><div class="upbar" id="n-bar"></div></div></div>
+  </section>
+
+  <section class="ad-sec ad-two" id="keeper" aria-labelledby="k-h">
+    <div class="panel"><div class="ph"><h2 id="k-h">Keeper</h2><button class="btn" type="button" id="k-run">Run keeper now</button></div><dl class="kv st-kv" id="k-kv"></dl></div>
+    <div class="panel"><div class="ph"><h2>Keeper log</h2><span class="label">Since the server started</span></div><ul class="log" id="k-log"></ul></div>
+  </section>
+
+  <section class="ad-sec" id="markets" aria-labelledby="m-h">
+    <div class="panel">
+      <div class="ph"><h2 id="m-h">Markets</h2><div class="filters" role="group" aria-label="Show"><button class="chip" type="button" data-f="open" aria-pressed="true">Open</button><button class="chip" type="button" data-f="voidable" aria-pressed="false">Voidable</button><button class="chip" type="button" data-f="featured" aria-pressed="false">Featured</button><button class="chip" type="button" data-f="ended" aria-pressed="false">Ended</button></div></div>
+      <div class="scroll-x"><table class="tbl ad-tbl"><thead><tr><th scope="col">Market</th><th scope="col">State</th><th scope="col" class="r">Pool</th><th scope="col">YES share</th><th scope="col">Lock, settle (UTC)</th><th scope="col">Featured</th><th scope="col">Void</th></tr></thead><tbody id="m-rows"></tbody></table></div>
+      <p class="note" id="m-note">The contract lets anyone void a market from lock time on when one side is empty. Before lock, or with stakes on both sides, no account can, this one included.</p>
+    </div>
+    <details class="panel ad-new"><summary class="ph"><h2>Open a market</h2><span class="label">Signed by the keeper account</span></summary>
+      <form id="c-form" class="ad-form pb-in">
+        <div class="field"><label for="c-sym">Feed</label><select id="c-sym"></select></div>
+        <div class="field"><label for="c-kind">Kind</label><select id="c-kind"><option value="ABOVE">Above a strike</option><option value="RANGE">Inside a range</option><option value="MOVE_UP">Up by a percentage</option></select></div>
+        <div class="field" data-k="ABOVE"><label for="c-strike">Strike, USD</label><input id="c-strike" inputmode="decimal" autocomplete="off"></div>
+        <div class="field" data-k="RANGE" hidden><label for="c-low">Low, USD</label><input id="c-low" inputmode="decimal" autocomplete="off"></div>
+        <div class="field" data-k="RANGE" hidden><label for="c-high">High, USD</label><input id="c-high" inputmode="decimal" autocomplete="off"></div>
+        <div class="field" data-k="MOVE_UP" hidden><label for="c-move">Move up, %</label><input id="c-move" inputmode="decimal" autocomplete="off" value="2"></div>
+        <div class="field"><label for="c-lock">Lock (UTC)</label><input id="c-lock" type="datetime-local" required></div>
+        <div class="field"><label for="c-settle">Settle (UTC)</label><input id="c-settle" type="datetime-local" required></div>
+        <div class="ad-act"><button class="btn" id="c-go">Open market</button><p class="soft" id="c-msg" role="status"></p></div>
+      </form>
+    </details>
+  </section>
+
+  <section class="ad-sec ad-set" id="settings" aria-labelledby="s-h">
+    <form class="panel" id="s-form">
+      <div class="ph"><h2 id="s-h">Site settings</h2><span class="label" id="s-at"></span></div>
+      <div class="ad-form pb-in">
+        <div class="field wide"><label for="s-ca">$CLAPPER contract address. Empty shows Coming soon everywhere.</label><input id="s-ca" autocomplete="off" spellcheck="false" placeholder="0x" maxlength="42"></div>
+        <div class="field"><label for="s-x">X handle. Empty shows Soon.</label><input id="s-x" autocomplete="off" spellcheck="false" maxlength="16"></div>
+        <div class="field"><label for="s-tg">Telegram, optional</label><input id="s-tg" autocomplete="off" placeholder="https://t.me/"></div>
+        <div class="field"><label for="s-pons">Pons or LOCKEY link</label><input id="s-pons" autocomplete="off" placeholder="https://"></div>
+        <div class="field"><label for="s-chart">Chart link</label><input id="s-chart" autocomplete="off" placeholder="https://"></div>
+        <div class="field"><label for="s-url">Site URL, for canonical and previews</label><input id="s-url" autocomplete="off" placeholder="https://"></div>
+        <div class="field"><label for="s-repo">GitHub repository link. Empty shows Soon.</label><input id="s-repo" autocomplete="off" placeholder="https://github.com/"></div>
+        <div class="field"><label for="s-sec">Security contact</label><input id="s-sec" autocomplete="off" placeholder="mailto: or https://"></div>
+        <div class="field"><label for="s-launch">Launch time (UTC)</label><input id="s-launch" type="datetime-local"></div>
+        <div class="field"><span class="soft ad-lab">Announcement banner</span><label class="ad-switch"><input id="s-on" type="checkbox"> <span id="s-on-t">Off</span></label></div>
+        <div class="field wide"><label for="s-text">Banner text, 160 characters at most</label><input id="s-text" autocomplete="off" maxlength="160"></div>
+        <div class="field"><label for="s-audit">Audit report link. Empty shows not audited.</label><input id="s-audit" autocomplete="off" placeholder="https://"></div>
+        <div class="field"><span class="soft ad-lab">Honesty line under the hero</span><label class="ad-switch"><input id="s-hon" type="checkbox"> <span id="s-hon-t">Off</span></label></div>
+        <div class="field wide"><label for="s-note">Extra words for the honesty line, 80 characters at most</label><input id="s-note" autocomplete="off" maxlength="80"></div>
+        <div class="ad-act wide"><button class="btn" id="s-go">Save settings</button><button class="btn ghost" type="button" id="s-undo">Undo edits</button><p class="soft" id="s-msg" role="status">Nothing changed.</p></div>
+      </div>
+    </form>
+    <div class="panel"><div class="ph"><h2>Preview</h2><span class="label">What visitors see after saving</span></div><div class="ad-prev" id="s-prev"></div></div>
+  </section>
+
+  <section class="ad-sec" id="board" aria-labelledby="b-h">
+    <form class="panel" id="b-form"><div class="ph"><h2 id="b-h">Status cards</h2><span class="label">One line each, at most 8. Add a link after a bar: text | /path</span></div>
+      <div class="ad-form ad-three pb-in">
+        <div class="field"><label for="b-built">Built</label><textarea id="b-built" rows="8"></textarea></div>
+        <div class="field"><label for="b-notBuilt">Not built yet</label><textarea id="b-notBuilt" rows="8"></textarea></div>
+        <div class="field"><label for="b-notDone">Not done yet</label><textarea id="b-notDone" rows="8"></textarea></div>
+        <div class="ad-act"><button class="btn" id="b-go">Save cards</button><p class="soft" id="b-msg" role="status">Nothing changed.</p></div>
+      </div></form>
+  </section>
+
+  <section class="ad-sec ad-two" id="reserve" aria-labelledby="r-h">
+    <div class="panel"><div class="ph"><h2 id="r-h">Fee reserve</h2><span class="label">No withdraw function</span></div><dl class="kv st-kv" id="r-kv"></dl></div>
+    <div class="panel"><div class="ph"><h2>Buy and burn history</h2><a class="src" href="/api/v1/burns">source</a></div><div id="r-burns"></div></div>
+  </section>
+
+  <section class="ad-sec ad-two" id="rpc" aria-labelledby="p-h">
+    <div class="panel"><div class="ph"><h2 id="p-h">Mainnet RPC</h2><button class="btn ghost" type="button" id="p-go">Probe now</button></div><div class="scroll-x"><table class="tbl ad-rpc"><thead><tr><th scope="col">Endpoint</th><th scope="col" class="r">Block</th><th scope="col" class="r">Blocks behind</th><th scope="col" class="r">Head age</th><th scope="col" class="r">Answered in</th></tr></thead><tbody id="p-rows"></tbody></table></div></div>
+    <div class="panel"><div class="ph"><h2>Fork and indexer</h2></div><dl class="kv st-kv" id="p-kv"></dl></div>
+  </section>
+
+  <section class="ad-sec" id="assist" aria-labelledby="as-h">
+    <div class="panel"><div class="ph"><h2 id="as-h">Assistant</h2><span class="label">Caps reset at 00:00 UTC</span></div><dl class="kv st-kv" id="as-kv"></dl></div>
+  </section>
+
+  <section class="ad-sec ad-two" id="errors" aria-labelledby="e-h">
+    <div class="panel"><div class="ph"><h2 id="e-h">Recent errors</h2><span class="label">Newest first, repeats are counted</span></div><ul class="log" id="e-log"></ul></div>
+    <div class="panel"><div class="ph"><h2>Admin actions</h2><span class="label">Last 20</span></div><ul class="log" id="e-audit"></ul></div>
+  </section>
+</div></main>

@@ -1,0 +1,40 @@
+<main id="main">
+<div class="wrap">
+  <section class="ahead" aria-labelledby="c-h"><div><h1 id="c-h">Create a market</h1><p>Three choices, one transaction. It costs gas only and gives you no control over the market afterwards.</p></div></section>
+  <form class="cols create" id="c-form" novalidate>
+    <div class="wiz">
+      <fieldset class="panel" aria-labelledby="w1"><div class="ph"><h2 id="w1"><i>1</i>The asset</h2><span class="label" id="c-px">reading</span></div><div class="pb-in">
+        <div class="feedgrid" id="c-grid" role="group" aria-label="Asset"></div>
+        <select id="c-feed" class="vh" tabindex="-1" aria-hidden="true"></select>
+        <p class="soft" id="c-feednote">Loading feeds</p>
+      </div></fieldset>
+      <fieldset class="panel" aria-labelledby="w2"><div class="ph"><h2 id="w2"><i>2</i>The question</h2></div><div class="pb-in">
+        <div class="field"><label for="c-kind">Kind</label><select id="c-kind"><option value="0">Close: at or above a strike</option><option value="1">Move: up by a percentage from now</option><option value="2">Range: inside a band</option></select></div>
+        <div class="field" data-for="0"><label for="c-strike">Strike, USD</label><input id="c-strike" inputmode="decimal" autocomplete="off"></div>
+        <div class="field" data-for="1" hidden><label for="c-move">Move up, % (0.01 to 50)</label><input id="c-move" inputmode="decimal" autocomplete="off" value="2"></div>
+        <div class="two" data-for="2" hidden>
+          <div class="field"><label for="c-low">Low, included</label><input id="c-low" inputmode="decimal" autocomplete="off"></div>
+          <div class="field"><label for="c-high">High, not included</label><input id="c-high" inputmode="decimal" autocomplete="off"></div>
+        </div>
+      </div></fieldset>
+      <fieldset class="panel" aria-labelledby="w3"><div class="ph"><h2 id="w3"><i>3</i>The times, in UTC</h2><button class="chip" type="button" id="c-next">Use the next close</button></div><div class="pb-in">
+        <div class="two">
+          <div class="field"><label for="c-lock">Staking locks</label><input id="c-lock" type="datetime-local"></div>
+          <div class="field"><label for="c-settle">Settles after</label><input id="c-settle" type="datetime-local"></div>
+        </div>
+        <p class="soft" id="c-local"></p>
+      </div></fieldset>
+    </div>
+    <aside class="mkt-side" aria-label="Preview">
+      <div class="panel"><div class="ph"><h2>Live preview</h2><span class="tag">Draft</span></div><div class="pb-in">
+        <div class="pv-art" id="c-art"></div>
+        <p class="create-q" id="c-q">Fill in the form to read the question.</p>
+        <dl class="kv" id="c-kv"></dl>
+        <button class="btn full mt" type="submit" id="c-go">Connect wallet</button>
+        <p class="soft" id="c-msg" role="status"></p>
+      </div></div>
+      <div class="panel"><div class="ph"><h2>What happens next</h2></div><div class="explain"><p><b>Two empty pools open.</b> You can stake on your own market like anyone else.</p><p><b>One empty side at lock voids it.</b> Share the link so both sides fill up.</p><p><b>Anyone settles it</b> with the first Chainlink round after the time you set. Nobody can edit or cancel it.</p></div></div>
+    </aside>
+  </form>
+</div>
+</main>

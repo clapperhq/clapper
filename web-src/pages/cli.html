@@ -1,0 +1,28 @@
+<main id="main">
+<div class="wrap">
+  <section class="page-head" aria-labelledby="cl-h">
+    <h1 id="cl-h">Markets in a <em class="it">terminal.</em></h1>
+    <p>The clapper package is a command and an SDK. It is not on the npm registry yet. Install the npm pack tarball from this server. Every block below is output captured on {{cli_at}}.</p>
+  </section>
+  <p class="copyline"><code id="cl-cmd">npm install __ORIGIN__/download/clapper-0.1.0.tgz</code><button class="chip" type="button" id="cl-copy">Copy</button></p>
+  <div class="mt"></div>
+  <section class="cli-grid"><div><h2>List what is open</h2><p>Largest pools first. Add --json for scripts. First eight lines shown.</p></div><pre class="term raw" tabindex="0" aria-label="Output of clapper markets">{{cli_markets}}</pre></section>
+  <section class="cli-grid"><div><h2>Read one market</h2><p>The emblem is drawn from the market id and its live pool. # is the YES share, = is the NO share.</p></div><pre class="term raw" tabindex="0" aria-label="Output of clapper market">{{cli_market}}</pre></section>
+  <section class="cli-grid"><div><h2>Quote before you stake</h2><p>The same integer arithmetic as the contract, with your stake added to the pool.</p></div><pre class="term raw" tabindex="0" aria-label="Output of clapper quote">{{cli_quote}}</pre></section>
+  <section class="cli-grid"><div><h2>Stake and claim</h2><p>Both are dry runs until you add --yes. The key comes from CLAPPER_PRIVATE_KEY in the environment and nowhere else. Use a throwaway key.</p></div><pre class="term raw" tabindex="0" aria-label="Output of clapper stake">{{cli_stake}}</pre></section>
+  <section class="cli-grid"><div><h2>After it settles</h2><p>The Chainlink round that decided it is part of the record.</p></div><pre class="term raw" tabindex="0" aria-label="Output of clapper market for a settled market">{{cli_settled}}</pre></section>
+  <section class="cli-grid"><div><h2>Check the stack</h2><p>Blocks, pools, feeds and the keeper. clapper watch follows one market and prints a line per event. clapper portfolio lists an account.</p></div><pre class="term raw" tabindex="0" aria-label="Output of clapper status">{{cli_status}}</pre></section>
+  <section class="cli-grid"><div><h2>Use it from code</h2><p>Node 18 or newer. One dependency, viem. Amounts are strings like "12.5" or 6-decimal bigint units.</p></div><pre class="term raw" tabindex="0" aria-label="SDK example">import { createClapper, formatUsdg } from "clapper";
+
+const clapper = createClapper({ url: "http://127.0.0.1:5360" });
+
+for (const m of await clapper.markets({ open: true })) {
+  const q = await clapper.quote(m.id, true, "10");
+  console.log(m.title, formatUsdg(q.payout));
+}
+
+for await (const e of clapper.events()) {
+  console.log(e.type, e.args);
+}</pre></section>
+</div>
+</main>

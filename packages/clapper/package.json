@@ -1,0 +1,14 @@
+{
+  "name": "clapper",
+  "version": "0.1.0",
+  "description": "Read, quote, stake and claim Clapper pool markets from a terminal or from code.",
+  "type": "module",
+  "bin": { "clapper": "bin/clapper.js" },
+  "exports": { ".": "./src/index.js", "./emblem": "./src/emblem.js" },
+  "files": ["bin", "src", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "dependencies": { "viem": "^2.58.8" },
+  "keywords": ["prediction-market", "parimutuel", "chainlink", "cli"],
+  "license": "MIT"
+}

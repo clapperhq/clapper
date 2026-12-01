@@ -1,0 +1,749 @@
+{
+  "chainId": 4663,
+  "verifiedAt": "2026-11-30T17:38:08.814Z",
+  "block": 126699335,
+  "source": "Chainlink feed directory (feeds-robinhood-mainnet.json), every entry read on chain",
+  "feeds": [
+    {
+      "symbol": "BTC",
+      "asset": "crypto",
+      "name": "Bitcoin",
+      "description": "BTC / USD",
+      "address": "0xa2c5184bF03d373Dc9dE4876eb4Bce595B460251",
+      "decimals": 8,
+      "phaseId": 1,
+      "hours": "24/7",
+      "check": {
+        "block": 126699335,
+        "roundId": "18446744073709554203",
+        "answer": "5890344137275",
+        "price": 58903.44137275,
+        "updatedAt": 1796059638,
+        "prevUpdatedAt": 1796058948
+      },
+      "explorer": "https://robinhoodchain.blockscout.com/address/0xa2c5184bF03d373Dc9dE4876eb4Bce595B460251",
+      "cadence": {
+        "checkedAt": "2026-11-30T18:04:22.660Z",
+        "closes": [
+          "2026-11-30T00:00:00.000Z",
+          "2026-11-29T00:00:00.000Z",
+          "2026-11-28T00:00:00.000Z",
+          "2026-11-27T00:00:00.000Z",
+          "2026-11-26T00:00:00.000Z"
+        ],
+        "firstRoundDelaySec": [
+          3519,
+          20688,
+          7308,
+          7672,
+          858
+        ]
+      },
+      "dailyEligible": true
+    },
+    {
+      "symbol": "ETH",
+      "asset": "crypto",
+      "name": "Ethereum",
+      "description": "ETH / USD",
+      "address": "0x78F3556b67E17Df817D51Ef5a990cDaF09E8d3A9",
+      "decimals": 8,
+      "phaseId": 1,
+      "hours": "24/7",
+      "check": {
+        "block": 126699335,
+        "roundId": "18446744073709555688",
+        "answer": "163899262350",
+        "price": 1638.9926235,
+        "updatedAt": 1796059423,
+        "prevUpdatedAt": 1796059063
+      },
+      "explorer": "https://robinhoodchain.blockscout.com/address/0x78F3556b67E17Df817D51Ef5a990cDaF09E8d3A9",
+      "cadence": {
+        "checkedAt": "2026-11-30T18:04:22.778Z",
+        "closes": [
+          "2026-11-30T00:00:00.000Z",
+          "2026-11-29T00:00:00.000Z",
+          "2026-11-28T00:00:00.000Z",
+          "2026-11-27T00:00:00.000Z",
+          "2026-11-26T00:00:00.000Z"
+        ],
+        "firstRoundDelaySec": [
+          774,
+          27037,
+          62,
+          2767,
+          851
+        ]
+      },
+      "dailyEligible": false
+    },
+    {
+      "symbol": "LINK",
+      "asset": "crypto",
+      "name": "Chainlink",
+      "description": "LINK / USD",
+      "address": "0xe86e3422Aa9B5e8ee9f3E41a63975bC387A8bce9",
+      "decimals": 8,
+      "phaseId": 1,
+      "hours": "24/7",
+      "check": {
+        "block": 126699335,
+        "roundId": "18446744073709557596",
+        "answer": "910466000",
+        "price": 9.10466,
+        "updatedAt": 1796058888,
+        "prevUpdatedAt": 1796055317
+      },
+      "explorer": "https://robinhoodchain.blockscout.com/address/0xe86e3422Aa9B5e8ee9f3E41a63975bC387A8bce9",
+      "cadence": {
+        "checkedAt": "2026-11-30T18:04:23.087Z",
+        "closes": [
+          "2026-11-30T00:00:00.000Z",
+          "2026-11-29T00:00:00.000Z",
+          "2026-11-28T00:00:00.000Z",
+          "2026-11-27T00:00:00.000Z",
+          "2026-11-26T00:00:00.000Z"
+        ],
+        "firstRoundDelaySec": [
+          4574,
+          1427,
+          4732,
+          205,
+          626
+        ]
+      },
+      "dailyEligible": true
+    },
+    {
+      "symbol": "SPY",
+      "asset": "etf",
+      "name": "State Street SPDR S&P 500 ETF Trust (Robinhood Tokenized ETF)",
+      "description": "RHSPY / USD",
+      "address": "0x319724394D3A0e3669269846abE664Cd621f9f6A",
+      "decimals": 8,
+      "phaseId": 1,
+      "hours": "us_equities",
+      "check": {
+        "block": 126699335,
+        "roundId": "18446744073709551958",
+        "answer": "73340791292",
+        "price": 733.40791292,
+        "updatedAt": 1796000447,
+        "prevUpdatedAt": 1795802769
+      },
+      "explorer": "https://robinhoodchain.blockscout.com/address/0x319724394D3A0e3669269846abE664Cd621f9f6A",
+      "cadence": {
+        "checkedAt": "2026-11-30T18:04:21.607Z",
+        "closes": [
+          "2026-11-25T21:00:00.000Z",
+          "2026-11-24T21:00:00.000Z",
+          "2026-11-23T21:00:00.000Z",
+          "2026-11-20T21:00:00.000Z",
+          "2026-11-19T21:00:00.000Z"
+        ],
+        "firstRoundDelaySec": [
+          100820,
+          21290,
+          10035,
+          56,
+          90
+        ]
+      },
+      "dailyEligible": false
+    },
+    {
+      "symbol": "QQQ",
+      "asset": "etf",
+      "name": "Invesco QQQ (Robinhood Tokenized ETF)",
+      "description": "Robinhood QQQ / USD",
+      "address": "0x80901d846d5D7B030F26B480776EE3b29374C2ae",
+      "decimals": 8,
+      "phaseId": 1,
+      "hours": "us_equities",
+      "check": {
+        "block": 126699335,
+        "roundId": "18446744073709552421",
+        "answer": "65728029369",
+        "price": 657.28029369,
+        "updatedAt": 1796049103,
+        "prevUpdatedAt": 1796045953
+      },
+      "explorer": "https://robinhoodchain.blockscout.com/address/0x80901d846d5D7B030F26B480776EE3b29374C2ae",
+      "cadence": {
+        "checkedAt": "2026-11-30T18:04:21.673Z",
+        "closes": [
+          "2026-11-25T21:00:00.000Z",
+          "2026-11-24T21:00:00.000Z",
+          "2026-11-23T21:00:00.000Z",
+          "2026-11-20T21:00:00.000Z",
+          "2026-11-19T21:00:00.000Z"
+        ],
+        "firstRoundDelaySec": [
+          11961,
+          17546,
+          9310,
+          46,
+          80
+        ]
+      },
+      "dailyEligible": true
+    },
+    {
+      "symbol": "GLD",
+      "asset": "etf",
+      "name": "SPDR Gold Shares • Robinhood Token",
+      "description": "GLD / USD",
+      "address": "0x470A51258068043bd43dC0a56245625C9fE86eB0",
+      "decimals": 8,
+      "phaseId": 1,
+      "hours": "us_equities",
+      "check": {
+        "block": 126699335,
+        "roundId": "18446744073709551906",
+        "answer": "33364628435",
+        "price": 333.64628435,
+        "updatedAt": 1796050624,
+        "prevUpdatedAt": 1796047803
+      },
+      "explorer": "https://robinhoodchain.blockscout.com/address/0x470A51258068043bd43dC0a56245625C9fE86eB0",
+      "cadence": {
+        "checkedAt": "2026-11-30T18:04:26.385Z",
+        "closes": [
+          "2026-11-25T21:00:00.000Z",
+          "2026-11-24T21:00:00.000Z",
+          "2026-11-23T21:00:00.000Z",
+          "2026-11-20T21:00:00.000Z",
+          "2026-11-19T21:00:00.000Z"
+        ],
+        "firstRoundDelaySec": [
+          14486,
+          15044,
+          13738,
+          3158,
+          1601
+        ]
+      },
+      "dailyEligible": true
+    },
+    {
+      "symbol": "SLV",
+      "asset": "etf",
+      "name": "iShares Silver Trust ETF (Robinhood Tokenized ETF)",
+      "description": "Robinhood SLV / USD",
+      "address": "0x209b73908e92Ae021826eD79609845451Ecba2ce",
+      "decimals": 8,
+      "phaseId": 1,
+      "hours": "us_equities",
+      "check": {
+        "block": 126699335,
+        "roundId": "18446744073709554035",
+        "answer": "3894250000",
+        "price": 38.9425,
+        "updatedAt": 1796058618,
+        "prevUpdatedAt": 1796056201
+      },
+      "explorer": "https://robinhoodchain.blockscout.com/address/0x209b73908e92Ae021826eD79609845451Ecba2ce",
+      "cadence": {
+        "checkedAt": "2026-11-30T18:04:27.412Z",
+        "closes": [
+          "2026-11-25T21:00:00.000Z",
+          "2026-11-24T21:00:00.000Z",
+          "2026-11-23T21:00:00.000Z",
+          "2026-11-20T21:00:00.000Z",
+          "2026-11-19T21:00:00.000Z"
+        ],
+        "firstRoundDelaySec": [
+          3420,
+          5764,
+          7419,
+          3141,
+          1252
+        ]
+      },
+      "dailyEligible": true
+    },
+    {
+      "symbol": "USO",
+      "asset": "etf",
+      "name": "United States Oil Fund LP ETF (Robinhood Tokenized ETF)",
+      "description": "RHUSO / USD",
+      "address": "0x75a9c76Ef439e2C7c2E5a34Ab105EcFe3766431c",
+      "decimals": 8,
+      "phaseId": 1,
+      "hours": "us_equities",
+      "check": {
+        "block": 126699335,
+        "roundId": "18446744073709554287",
+        "answer": "13942375000",
+        "price": 139.42375,
+        "updatedAt": 1796056108,
+        "prevUpdatedAt": 1796049417
+      },
+      "explorer": "https://robinhoodchain.blockscout.com/address/0x75a9c76Ef439e2C7c2E5a34Ab105EcFe3766431c",
+      "cadence": {
+        "checkedAt": "2026-11-30T18:04:27.271Z",
+        "closes": [
+          "2026-11-25T21:00:00.000Z",
+          "2026-11-24T21:00:00.000Z",
+          "2026-11-23T21:00:00.000Z",
+          "2026-11-20T21:00:00.000Z",
+          "2026-11-19T21:00:00.000Z"
+        ],
+        "firstRoundDelaySec": [
+          100841,
+          13906,
+          20254,
+          2419,
+          40654
+        ]
+      },
+      "dailyEligible": false
+    },
+    {
+      "symbol": "EWY",
+      "asset": "etf",
+      "name": "ISHARES MSCI SOUTH KOREA ETF (Robinhood Tokenized ETF)",
+      "description": "Robinhood EWY / USD",
+      "address": "0xEFdf54610B62A7753Ec30bDc380847c12D32e1D1",
+      "decimals": 8,
+      "phaseId": 1,
+      "hours": "us_equities",
+      "check": {
+        "block": 126699335,
+        "roundId": "18446744073709556453",
+        "answer": "14443650000",
+        "price": 144.4365,
+        "updatedAt": 1796058664,
+        "prevUpdatedAt": 1796056096
+      },
+      "explorer": "https://robinhoodchain.blockscout.com/address/0xEFdf54610B62A7753Ec30bDc380847c12D32e1D1",
+      "cadence": {
+        "checkedAt": "2026-11-30T18:04:27.579Z",
+        "closes": [
+          "2026-11-25T21:00:00.000Z",
+          "2026-11-24T21:00:00.000Z",
+          "2026-11-23T21:00:00.000Z",
+          "2026-11-20T21:00:00.000Z",
+          "2026-11-19T21:00:00.000Z"
+        ],
+        "firstRoundDelaySec": [
+          2366,
+          7334,
+          4457,
+          60,
+          95
+        ]
+      },
+      "dailyEligible": true
+    },
+    {
+      "symbol": "NVDA",
+      "asset": "stock",
+      "name": "Nvidia (Robinhood Tokenized Equity)",
+      "description": "RHNVDA / USD",
+      "address": "0x379EC4f7C378F34a1B47E4F3cbeBCbAC3E8E9F15",
+      "decimals": 8,
+      "phaseId": 1,
+      "hours": "us_equities",
+      "check": {
+        "block": 126699335,
+        "roundId": "18446744073709554305",
+        "answer": "15195619900",
+        "price": 151.956199,
+        "updatedAt": 1796058863,
+        "prevUpdatedAt": 1796057753
+      },
+      "explorer": "https://robinhoodchain.blockscout.com/address/0x379EC4f7C378F34a1B47E4F3cbeBCbAC3E8E9F15",
+      "cadence": {
+        "checkedAt": "2026-11-30T18:04:27.406Z",
+        "closes": [
+          "2026-11-25T21:00:00.000Z",
+          "2026-11-24T21:00:00.000Z",
+          "2026-11-23T21:00:00.000Z",
+          "2026-11-20T21:00:00.000Z",
+          "2026-11-19T21:00:00.000Z"
+        ],
+        "firstRoundDelaySec": [
+          6490,
+          215,
+          478,
+          79,
+          233
+        ]
+      },
+      "dailyEligible": true
+    },
+    {
+      "symbol": "TSLA",
+      "asset": "stock",
+      "name": "Tesla (Robinhood Tokenized Equity)",
+      "description": "RHTSLA / USD",
+      "address": "0x4A1166a659A55625345e9515b32adECea5547C38",
+      "decimals": 8,
+      "phaseId": 1,
+      "hours": "us_equities",
+      "check": {
+        "block": 126699335,
+        "roundId": "18446744073709554109",
+        "answer": "40805287499",
+        "price": 408.05287499,
+        "updatedAt": 1796058186,
+        "prevUpdatedAt": 1796057389
+      },
+      "explorer": "https://robinhoodchain.blockscout.com/address/0x4A1166a659A55625345e9515b32adECea5547C38",
+      "cadence": {
+        "checkedAt": "2026-11-30T18:04:32.071Z",
+        "closes": [
+          "2026-11-25T21:00:00.000Z",
+          "2026-11-24T21:00:00.000Z",
+          "2026-11-23T21:00:00.000Z",
+          "2026-11-20T21:00:00.000Z",
+          "2026-11-19T21:00:00.000Z"
+        ],
+        "firstRoundDelaySec": [
+          158,
+          131,
+          6329,
+          229,
+          503
+        ]
+      },
+      "dailyEligible": true
+    },
+    {
+      "symbol": "AAPL",
+      "asset": "stock",
+      "name": "Apple (Robinhood Tokenized Equity)",
+      "description": "Robinhood AAPL / USD",
+      "address": "0x6B22A786bAa607d76728168703a39Ea9C99f2cD0",
+      "decimals": 8,
+      "phaseId": 1,
+      "hours": "us_equities",
+      "check": {
+        "block": 126699335,
+        "roundId": "18446744073709552686",
+        "answer": "35350311648",
+        "price": 353.50311648,
+        "updatedAt": 1796056670,
+        "prevUpdatedAt": 1796054450
+      },
+      "explorer": "https://robinhoodchain.blockscout.com/address/0x6B22A786bAa607d76728168703a39Ea9C99f2cD0",
+      "cadence": {
+        "checkedAt": "2026-11-30T18:04:31.795Z",
+        "closes": [
+          "2026-11-25T21:00:00.000Z",
+          "2026-11-24T21:00:00.000Z",
+          "2026-11-23T21:00:00.000Z",
+          "2026-11-20T21:00:00.000Z",
+          "2026-11-19T21:00:00.000Z"
+        ],
+        "firstRoundDelaySec": [
+          7255,
+          48786,
+          30870,
+          67,
+          4003
+        ]
+      },
+      "dailyEligible": false
+    },
+    {
+      "symbol": "MSFT",
+      "asset": "stock",
+      "name": "Microsoft (Robinhood Tokenized Equity)",
+      "description": "RHMSFT / USD",
+      "address": "0x45C3C877C15E6BA2EBB19eA114Ea508d14C1Af2E",
+      "decimals": 8,
+      "phaseId": 1,
+      "hours": "us_equities",
+      "check": {
+        "block": 126699335,
+        "roundId": "18446744073709553052",
+        "answer": "49114721896",
+        "price": 491.14721896,
+        "updatedAt": 1796057114,
+        "prevUpdatedAt": 1796054473
+      },
+      "explorer": "https://robinhoodchain.blockscout.com/address/0x45C3C877C15E6BA2EBB19eA114Ea508d14C1Af2E",
+      "cadence": {
+        "checkedAt": "2026-11-30T18:04:32.067Z",
+        "closes": [
+          "2026-11-25T21:00:00.000Z",
+          "2026-11-24T21:00:00.000Z",
+          "2026-11-23T21:00:00.000Z",
+          "2026-11-20T21:00:00.000Z",
+          "2026-11-19T21:00:00.000Z"
+        ],
+        "firstRoundDelaySec": [
+          12890,
+          4682,
+          29966,
+          5,
+          8621
+        ]
+      },
+      "dailyEligible": false
+    },
+    {
+      "symbol": "AMZN",
+      "asset": "stock",
+      "name": "Amazon (Robinhood Tokenized Equity)",
+      "description": "Robinhood AMZN / USD",
+      "address": "0xD5a1508ceD74c084eBf3cBe853e2C968fB2a651C",
+      "decimals": 8,
+      "phaseId": 1,
+      "hours": "us_equities",
+      "check": {
+        "block": 126699335,
+        "roundId": "18446744073709553233",
+        "answer": "25745405000",
+        "price": 257.45405,
+        "updatedAt": 1796058679,
+        "prevUpdatedAt": 1796057089
+      },
+      "explorer": "https://robinhoodchain.blockscout.com/address/0xD5a1508ceD74c084eBf3cBe853e2C968fB2a651C",
+      "cadence": {
+        "checkedAt": "2026-11-30T18:04:32.052Z",
+        "closes": [
+          "2026-11-25T21:00:00.000Z",
+          "2026-11-24T21:00:00.000Z",
+          "2026-11-23T21:00:00.000Z",
+          "2026-11-20T21:00:00.000Z",
+          "2026-11-19T21:00:00.000Z"
+        ],
+        "firstRoundDelaySec": [
+          9760,
+          9943,
+          9300,
+          57,
+          9453
+        ]
+      },
+      "dailyEligible": true
+    },
+    {
+      "symbol": "META",
+      "asset": "stock",
+      "name": "Meta (Robinhood Tokenized Equity)",
+      "description": "Robinhood META / USD",
+      "address": "0x7C38C00C30BEe9378381E7B6135d7283356D71b1",
+      "decimals": 8,
+      "phaseId": 1,
+      "hours": "us_equities",
+      "check": {
+        "block": 126699335,
+        "roundId": "18446744073709553937",
+        "answer": "63184348275",
+        "price": 631.84348275,
+        "updatedAt": 1796059008,
+        "prevUpdatedAt": 1796052076
+      },
+      "explorer": "https://robinhoodchain.blockscout.com/address/0x7C38C00C30BEe9378381E7B6135d7283356D71b1",
+      "cadence": {
+        "checkedAt": "2026-11-30T18:04:32.225Z",
+        "closes": [
+          "2026-11-25T21:00:00.000Z",
+          "2026-11-24T21:00:00.000Z",
+          "2026-11-23T21:00:00.000Z",
+          "2026-11-20T21:00:00.000Z",
+          "2026-11-19T21:00:00.000Z"
+        ],
+        "firstRoundDelaySec": [
+          3548,
+          10004,
+          7276,
+          82,
+          1136
+        ]
+      },
+      "dailyEligible": true
+    },
+    {
+      "symbol": "GOOGL",
+      "asset": "stock",
+      "name": "Alphabet (Robinhood Tokenized Equity)",
+      "description": "Robinhood GOOGL / USD",
+      "address": "0xF6f373a037c30F0e5010d854385cA89185AE638b",
+      "decimals": 8,
+      "phaseId": 1,
+      "hours": "us_equities",
+      "check": {
+        "block": 126699335,
+        "roundId": "18446744073709553200",
+        "answer": "29192357513",
+        "price": 291.92357513,
+        "updatedAt": 1796058994,
+        "prevUpdatedAt": 1796055693
+      },
+      "explorer": "https://robinhoodchain.blockscout.com/address/0xF6f373a037c30F0e5010d854385cA89185AE638b",
+      "cadence": {
+        "checkedAt": "2026-11-30T18:04:36.416Z",
+        "closes": [
+          "2026-11-25T21:00:00.000Z",
+          "2026-11-24T21:00:00.000Z",
+          "2026-11-23T21:00:00.000Z",
+          "2026-11-20T21:00:00.000Z",
+          "2026-11-19T21:00:00.000Z"
+        ],
+        "firstRoundDelaySec": [
+          9757,
+          1384,
+          5921,
+          82,
+          20132
+        ]
+      },
+      "dailyEligible": true
+    },
+    {
+      "symbol": "AMD",
+      "asset": "stock",
+      "name": "Advanced Micro Devices / AMD (Robinhood Tokenized Equity)",
+      "description": "RHAMD / USD",
+      "address": "0x943A29E7ae51A4798823ca9eEd2ed533B2A22C72",
+      "decimals": 8,
+      "phaseId": 1,
+      "hours": "us_equities",
+      "check": {
+        "block": 126699335,
+        "roundId": "18446744073709557381",
+        "answer": "43468500000",
+        "price": 434.685,
+        "updatedAt": 1796059565,
+        "prevUpdatedAt": 1796059295
+      },
+      "explorer": "https://robinhoodchain.blockscout.com/address/0x943A29E7ae51A4798823ca9eEd2ed533B2A22C72",
+      "cadence": {
+        "checkedAt": "2026-11-30T18:04:36.733Z",
+        "closes": [
+          "2026-11-25T21:00:00.000Z",
+          "2026-11-24T21:00:00.000Z",
+          "2026-11-23T21:00:00.000Z",
+          "2026-11-20T21:00:00.000Z",
+          "2026-11-19T21:00:00.000Z"
+        ],
+        "firstRoundDelaySec": [
+          697,
+          53,
+          1030,
+          69,
+          102
+        ]
+      },
+      "dailyEligible": true
+    },
+    {
+      "symbol": "COIN",
+      "asset": "stock",
+      "name": "Coinbase (Robinhood Tokenized Equity)",
+      "description": "Robinhood COIN / USD",
+      "address": "0xA3a468A452940B7D6b69991207B508c609a98Ef2",
+      "decimals": 8,
+      "phaseId": 1,
+      "hours": "us_equities",
+      "check": {
+        "block": 126699335,
+        "roundId": "18446744073709556902",
+        "answer": "10623802500",
+        "price": 106.238025,
+        "updatedAt": 1796058952,
+        "prevUpdatedAt": 1796057902
+      },
+      "explorer": "https://robinhoodchain.blockscout.com/address/0xA3a468A452940B7D6b69991207B508c609a98Ef2",
+      "cadence": {
+        "checkedAt": "2026-11-30T18:04:37.217Z",
+        "closes": [
+          "2026-11-25T21:00:00.000Z",
+          "2026-11-24T21:00:00.000Z",
+          "2026-11-23T21:00:00.000Z",
+          "2026-11-20T21:00:00.000Z",
+          "2026-11-19T21:00:00.000Z"
+        ],
+        "firstRoundDelaySec": [
+          320,
+          4616,
+          520,
+          87,
+          91
+        ]
+      },
+      "dailyEligible": true
+    },
+    {
+      "symbol": "MSTR",
+      "asset": "stock",
+      "name": "Microstrategy Inc Class A (Robinhood Tokenized Equity",
+      "description": "Robinhood MSTR / USD",
+      "address": "0x396118bdFB181e6240E74D243F266B061c0edc3D",
+      "decimals": 8,
+      "phaseId": 1,
+      "hours": "us_equities",
+      "check": {
+        "block": 126699335,
+        "roundId": "18446744073709558936",
+        "answer": "8011250000",
+        "price": 80.1125,
+        "updatedAt": 1796059638,
+        "prevUpdatedAt": 1796059217
+      },
+      "explorer": "https://robinhoodchain.blockscout.com/address/0x396118bdFB181e6240E74D243F266B061c0edc3D",
+      "cadence": {
+        "checkedAt": "2026-11-30T18:04:36.860Z",
+        "closes": [
+          "2026-11-25T21:00:00.000Z",
+          "2026-11-24T21:00:00.000Z",
+          "2026-11-23T21:00:00.000Z",
+          "2026-11-20T21:00:00.000Z",
+          "2026-11-19T21:00:00.000Z"
+        ],
+        "firstRoundDelaySec": [
+          78,
+          291,
+          84,
+          81,
+          145
+        ]
+      },
+      "dailyEligible": true
+    },
+    {
+      "symbol": "PLTR",
+      "asset": "stock",
+      "name": "Palantir Technologies Inc (Robinhood Tokenized Equity)",
+      "description": "Robinhood PLTR / USD",
+      "address": "0x820ABedFF239034956B7A9d2F0a331f9F075eB4c",
+      "decimals": 8,
+      "phaseId": 1,
+      "hours": "us_equities",
+      "check": {
+        "block": 126699335,
+        "roundId": "18446744073709555204",
+        "answer": "17073550000",
+        "price": 170.7355,
+        "updatedAt": 1796058050,
+        "prevUpdatedAt": 1796057090
+      },
+      "explorer": "https://robinhoodchain.blockscout.com/address/0x820ABedFF239034956B7A9d2F0a331f9F075eB4c",
+      "cadence": {
+        "checkedAt": "2026-11-30T18:04:36.471Z",
+        "closes": [
+          "2026-11-25T21:00:00.000Z",
+          "2026-11-24T21:00:00.000Z",
+          "2026-11-23T21:00:00.000Z",
+          "2026-11-20T21:00:00.000Z",
+          "2026-11-19T21:00:00.000Z"
+        ],
+        "firstRoundDelaySec": [
+          80,
+          318,
+          9295,
+          19,
+          143
+        ]
+      },
+      "dailyEligible": true
+    }
+  ],
+  "rejected": []
+}

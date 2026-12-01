@@ -1,0 +1,23 @@
+<main id="main">
+<div class="wrap">
+  <section class="ahead" aria-labelledby="s-h"><div><h1 id="s-h">Status</h1><p>Polled every 5 seconds from <a href="/api/v1/status">/api/v1/status</a>. Running on a mainnet fork until launch: prices come from mainnet, contracts and pools live on the fork.</p></div><p class="mono soft" id="s-state" role="status">Reading the status endpoint</p></section>
+  <div id="s-all" hidden>
+    <section class="tiles" aria-label="Now">
+      <div class="tile"><span class="label">Fork block</span><b id="t-block">.</b><span class="sub" id="t-block-s"></span></div>
+      <div class="tile"><span class="label">Keeper heartbeat</span><b id="t-keep">.</b><span class="sub" id="t-keep-s"></span></div>
+      <div class="tile"><span class="label">Mainnet RPC</span><b id="t-rpc">.</b><span class="sub" id="t-rpc-s"></span></div>
+      <div class="tile"><span class="label">Uptime, 24 h</span><b id="t-up">.</b><span class="sub" id="t-up-s"></span></div>
+    </section>
+    <section class="panel upt" aria-labelledby="s0"><div class="ph"><h2 id="s0">Uptime history</h2><a class="src" href="/api/v1/uptime">source</a></div><div class="pb-in"><div class="upbar" id="s-up"></div><p class="soft mono" id="s-up-n"></p></div></section>
+    <section class="upt" aria-label="What is built"><!--site:board--></section>
+    <section class="panel upt" aria-labelledby="s6"><div class="ph"><h2 id="s6">Last settlement</h2><a class="src" href="/api/v1/proof">source</a></div><dl class="kv st-kv" id="s-last"></dl></section>
+    <div class="st-grid">
+      <section class="panel" aria-labelledby="s1"><div class="ph"><h2 id="s1">Chain</h2></div><dl class="kv st-kv" id="s-chain"></dl></section>
+      <section class="panel" aria-labelledby="s2"><div class="ph"><h2 id="s2">Markets and reserve</h2></div><dl class="kv st-kv" id="s-mk"></dl></section>
+      <section class="panel" aria-labelledby="s3"><div class="ph"><h2 id="s3">Keeper</h2></div><dl class="kv st-kv" id="s-keep"></dl></section>
+      <section class="panel" aria-labelledby="s4"><div class="ph"><h2 id="s4">Keeper log</h2><span class="label">Since the server started</span></div><ul class="log" id="s-log"></ul></section>
+    </div>
+    <section class="panel mk-list" aria-labelledby="s5"><div class="ph"><h2 id="s5">Feed ages</h2><span class="label">Gaps on weekends are normal for stocks</span></div><div class="scroll-x"><table class="tbl"><thead><tr><th scope="col">Feed</th><th scope="col">Last round (UTC)</th><th scope="col" class="r">Age</th><th scope="col">Round id</th></tr></thead><tbody id="s-feeds"></tbody></table></div></section>
+  </div>
+</div>
+</main>

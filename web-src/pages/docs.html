@@ -1,0 +1,91 @@
+<main id="main">
+<div class="wrap">
+  <section class="page-head" aria-labelledby="d-h">
+    <h1 id="d-h">Docs, down to the <em class="it">source.</em></h1>
+    <p>The API, the contract interface, every feed with its explorer page, and the tests. Press Run to call an endpoint from this page.</p>
+  </section>
+  <nav class="filters" aria-label="Sections"><a class="chip" href="#api">API</a><a class="chip" href="#abi">Contracts</a><a class="chip" href="#feeds">Feeds</a><a class="chip" href="#tests">Tests</a><a class="chip" href="#run">Run it</a><a class="chip" href="#curl">curl</a><a class="chip" href="#security">Security</a><a class="chip" href="/verify">Verify</a><a class="chip" href="/docs/cli">CLI and SDK</a></nav>
+
+  <section class="doc" id="api" aria-labelledby="d1">
+    <h2 id="d1">API</h2>
+    <p class="soft">JSON, GET unless marked. Every reply is <code>{ ok, data }</code> or <code>{ ok: false, error }</code>. USDG amounts are strings in 6-decimal units; prices use the feed's decimals. Times are Unix seconds.</p>
+    <div class="eps" id="d-eps">
+      <div class="ep"><code>/api/v1/markets?asset=&amp;kind=&amp;state=&amp;symbol=</code><p>All markets. Filter by asset (crypto, etf, stock), kind (above, move_up, range), state (live, open, locked, due, settled, void) and symbol.</p><button class="chip" type="button" data-run="/api/v1/markets?asset=crypto">Run</button></div>
+      <div class="ep"><code>/api/v1/markets/:id</code><p>One market with every stake in order.</p><button class="chip" type="button" data-run="/api/v1/markets/0">Run</button></div>
+      <div class="ep"><code>/api/v1/markets/:id/settle-round</code><p>What settle would need right now: the round id, or wait, void, done.</p><button class="chip" type="button" data-run="/api/v1/markets/0/settle-round">Run</button></div>
+      <div class="ep"><code>/api/v1/rounds/:feed?at=&amp;mode=at|first</code><p>The feed round current at a time, or the first one at or after it.</p><button class="chip" type="button" data-run="rounds">Run</button></div>
+      <div class="ep"><code>/api/v1/feeds</code><p>Verified feeds with the on-chain check and the last mainnet round.</p><button class="chip" type="button" data-run="/api/v1/feeds">Run</button></div>
+      <div class="ep"><code>/api/v1/activity?limit=&amp;event=</code><p>Contract events, newest first, with the market each one belongs to.</p><button class="chip" type="button" data-run="/api/v1/activity?limit=3">Run</button></div>
+      <div class="ep"><code>/api/v1/stats</code><p>The counters, contract totals, fees, burns and the source of each.</p><button class="chip" type="button" data-run="/api/v1/stats">Run</button></div>
+      <div class="ep"><code>/api/v1/status</code><p>Blocks, feed ages, keeper, reserve.</p><button class="chip" type="button" data-run="/api/v1/status">Run</button></div>
+      <div class="ep"><code>/api/v1/contracts</code><p>Addresses on the fork. The mainnet field is null until deploy.</p><button class="chip" type="button" data-run="/api/v1/contracts">Run</button></div>
+      <div class="ep"><code>/api/v1/positions/:address</code><p>An account's stakes and what it can claim.</p><button class="chip" type="button" data-run="positions">Run</button></div>
+      <div class="ep"><code>/api/v1/sources</code><p>Every number the pages print, with its value, source and block.</p><button class="chip" type="button" data-run="/api/v1/sources">Run</button></div>
+      <div class="ep"><code>/api/v1/proof</code><p>Contracts, deploy transactions, bytecode match, feed per market, keeper address.</p><button class="chip" type="button" data-run="/api/v1/proof">Run</button></div>
+      <div class="ep"><code>/api/v1/markets/:id/proof</code><p>One settlement re-read on the fork and on mainnet, with six checks.</p><button class="chip" type="button" data-run="/api/v1/markets/0/proof">Run</button></div>
+      <div class="ep"><code>/api/v1/tx/:hash</code><p>A fork transaction with its decoded events. These hashes are not on Blockscout.</p><button class="chip" type="button" data-run="tx">Run</button></div>
+      <div class="ep"><code>/api/v1/burns</code><p>Buy and burn history with transactions. Empty until the token is set.</p><button class="chip" type="button" data-run="/api/v1/burns">Run</button></div>
+      <div class="ep"><code>/api/v1/uptime</code><p>One sample a minute, kept across restarts.</p><button class="chip" type="button" data-run="/api/v1/uptime">Run</button></div>
+      <div class="ep"><code>/api/v1/tests</code><p>The last recorded test runs.</p><button class="chip" type="button" data-run="/api/v1/tests">Run</button></div>
+      <div class="ep"><code>/api/v1/site</code><p>Public site settings: token address, links, launch time.</p><button class="chip" type="button" data-run="/api/v1/site">Run</button></div>
+      <div class="ep"><code>/.well-known/clapper.json</code><p>Where a machine starts.</p><button class="chip" type="button" data-run="/.well-known/clapper.json">Run</button></div>
+      <div class="ep"><code>/api/v1/events</code><p>Server-sent events: stake, settle, void, claim, market. Opens with hello.</p><button class="chip" type="button" data-run="events">Listen</button></div>
+      <div class="ep"><code>POST /api/v1/fork/faucet</code><p>Body <code>{ "address": "0x.." }</code>. Writes 1,000 test USDG and 0.1 test ETH on the fork. One call per address per minute. Use the button on a market page.</p></div>
+      <div class="ep"><code>POST /rpc</code><p>JSON-RPC to the fork. Read methods and eth_sendRawTransaction.</p><button class="chip" type="button" data-run="rpc">Run</button></div>
+    </div>
+    <pre class="term" id="d-out" tabindex="0" aria-live="polite"><span class="c">The reply appears here.</span></pre>
+  </section>
+
+  <section class="doc" id="abi" aria-labelledby="d2">
+    <h2 id="d2">Contracts</h2>
+    <p class="soft">Solidity 0.8.28, built with Foundry. Running on a mainnet fork until launch. Addresses below are on the fork; the mainnet address appears at deploy. <!--site:repo--></p>
+    <p class="soft">Download: <a href="/abi/ClapperMarkets.json" download>ClapperMarkets ABI</a>, <a href="/abi/ClapperFeeReserve.json" download>ClapperFeeReserve ABI</a>, <a href="/abi.json">all ABIs</a>. Solidity: <a href="/source/ClapperMarkets.sol">ClapperMarkets.sol</a>, <a href="/source/ClapperFeeReserve.sol">ClapperFeeReserve.sol</a>, <a href="/source/Interfaces.sol">Interfaces.sol</a>. Compiler input: <a href="/source/ClapperMarkets.standard.json">markets</a>, <a href="/source/ClapperFeeReserve.standard.json">reserve</a>.</p>
+    <dl class="kv" id="d-addr"></dl>
+    <div class="abi" id="d-abi"></div>
+  </section>
+
+  <section class="doc" id="feeds" aria-labelledby="d3">
+    <h2 id="d3">Feeds</h2>
+    <p class="soft">Each feed answered description(), decimals() and latestRoundData() on Robinhood Chain mainnet. Sparse feeds have gaps over 6 hours after the close, so the keeper schedules no markets on them. You can still create one.</p>
+    <div class="scroll-x"><table class="tbl"><thead><tr><th scope="col">Symbol</th><th scope="col">Description on chain</th><th scope="col">Address</th><th scope="col">Last round</th><th scope="col">Scheduled</th></tr></thead><tbody id="d-feeds"></tbody></table></div>
+  </section>
+
+  <section class="doc" id="tests" aria-labelledby="d4">
+    <h2 id="d4">Tests</h2>
+    <dl class="kv">
+      <dt>test:forge</dt><dd><span data-num="forgePassed">.</span> passed <a class="src" data-src="forgePassed" href="/api/v1/sources">source</a>. Unit tests with coverage <span data-num="coverage">.</span> <a class="src" data-src="coverage" href="/api/v1/sources">source</a>, plus runs against real NVDA and BTC rounds on a mainnet fork.</dd>
+      <dt>npm test</dt><dd><span data-num="npmPassed">.</span> passed <a class="src" data-src="npmPassed" href="/api/v1/sources">source</a>. Schedule with daylight saving and holidays, round finder across phases, payout math, keeper plan, RPC failover, every API endpoint, every CLI command, admin login and settings. In test/.</dd>
+      <dt>outsider</dt><dd><span data-num="outsiderPassed">.</span> passed <a class="src" data-src="outsiderPassed" href="/api/v1/sources">source</a>. test/outsider.mjs drives Chrome from outside: every link, every endpoint, then create, stake, settle and claim with a wallet on its own fork.</dd>
+    </dl>
+  </section>
+
+  <section class="doc" id="curl" aria-labelledby="d6">
+    <h2 id="d6">curl</h2>
+    <p class="soft">Copy any line into a terminal. The test suite runs each of them against this server.</p>
+    <pre class="term" id="d-curl" tabindex="0">curl -s __ORIGIN__/api/v1/stats
+curl -s __ORIGIN__/api/v1/proof
+curl -s "__ORIGIN__/api/v1/markets?state=settled"
+curl -s __ORIGIN__/api/v1/markets/0/proof
+curl -s __ORIGIN__/api/v1/burns
+curl -s __ORIGIN__/api/v1/uptime
+curl -s __ORIGIN__/.well-known/clapper.json
+curl -s __ORIGIN__/rpc -H "content-type: application/json" -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_blockNumber\",\"params\":[]}"
+curl -s -o ClapperMarkets.json __ORIGIN__/abi/ClapperMarkets.json</pre>
+  </section>
+
+  <section class="doc" id="security" aria-labelledby="d7">
+    <h2 id="d7">Security</h2>
+    <p class="soft">No outside audit. The contracts have no owner, pause, upgrade or withdraw function, so the site operator cannot move staked USDG. The operator edits links and the announcement, and can call the same public create and void functions as any account. <a href="/.well-known/security.txt">security.txt</a> names the contact. <a href="/LICENSE.txt">MIT license</a>, <a href="/README.md">README</a>, <a href="/CHANGELOG.md">changelog</a>.</p>
+  </section>
+
+  <section class="doc" id="run" aria-labelledby="d5">
+    <h2 id="d5">Run it</h2>
+    <pre class="term">npm install
+cd contracts &amp;&amp; forge build &amp;&amp; cd ..
+npm run fork     <span class="c"># anvil fork of chain 4663 on 8560, replays the journal</span>
+npm run build    <span class="c"># web-src to web</span>
+npm start        <span class="c"># site, API and keeper on 127.0.0.1:5360</span></pre>
+    <p class="soft">To stake from your own wallet, add chain 4663 with the RPC <code id="d-rpc">/rpc</code> and use a throwaway account. The site refuses to send if the wallet's RPC is the live network.</p>
+  </section>
+</div>
+</main>

@@ -1,0 +1,27 @@
+<main id="main">
+<div class="wrap">
+  <section class="ahead" aria-labelledby="mk-h"><div><h1 id="mk-h">Markets</h1><p>Every <span id="mk-term"></span> on <span data-num="feedCount">.</span> Chainlink feeds. <a class="src" data-src="feedCount" href="/api/v1/sources">source</a> Largest pools first. Times are yours, hover one for UTC.</p></div><div class="ctas"><a class="btn" href="/create">Create a market</a></div></section>
+  <div class="bar">
+    <div class="filters" role="group" aria-label="Asset">
+      <button class="chip" type="button" data-k="asset" data-v="" aria-pressed="true">All assets</button>
+      <button class="chip" type="button" data-k="asset" data-v="crypto" aria-pressed="false">Crypto</button>
+      <button class="chip" type="button" data-k="asset" data-v="etf" aria-pressed="false">ETFs</button>
+      <button class="chip" type="button" data-k="asset" data-v="stock" aria-pressed="false">Stocks</button>
+    </div>
+    <div class="filters" role="group" aria-label="Kind">
+      <button class="chip" type="button" data-k="kind" data-v="" aria-pressed="true">All kinds</button>
+      <button class="chip" type="button" data-k="kind" data-v="ABOVE" aria-pressed="false">Daily close</button>
+      <button class="chip" type="button" data-k="kind" data-v="MOVE_UP" aria-pressed="false">Weekly move</button>
+      <button class="chip" type="button" data-k="kind" data-v="RANGE" aria-pressed="false">Range</button>
+    </div>
+    <div class="filters" role="group" aria-label="State">
+      <button class="chip" type="button" data-k="state" data-v="live" aria-pressed="true">Live</button>
+      <button class="chip" type="button" data-k="state" data-v="settled" aria-pressed="false">Settled</button>
+      <button class="chip" type="button" data-k="state" data-v="void" aria-pressed="false">Void</button>
+      <button class="chip" type="button" data-k="state" data-v="all" aria-pressed="false">All</button>
+    </div>
+  </div>
+  <p class="mono soft mk-count"><span id="mk-count" aria-live="polite">Loading markets</span><span id="mk-sum"></span></p>
+  <div class="mlist mk-list" id="mk-body"></div>
+</div>
+</main>

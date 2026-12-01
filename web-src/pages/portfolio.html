@@ -1,0 +1,16 @@
+<main id="main">
+<div class="wrap">
+  <section class="ahead" aria-labelledby="p-h"><div><h1 id="p-h">Portfolio</h1><p id="pf-state">Connect a wallet to read its stakes from the fork.</p></div><div class="ctas"><button class="btn" type="button" id="pf-go">Connect wallet</button></div></section>
+  <section class="tiles" aria-label="Totals">
+    <div class="tile"><span class="label">Claimable</span><b id="pt-claim">0.00</b><span class="sub">USDG you can take now</span></div>
+    <div class="tile"><span class="label">At stake</span><b id="pt-stake">0.00</b><span class="sub">USDG in markets that have not ended</span></div>
+    <div class="tile"><span class="label">Result</span><b id="pt-net">0.00</b><span class="sub">USDG won or lost in ended markets</span></div>
+    <div class="tile"><span class="label">Markets</span><b id="pt-n">0</b><span class="sub">with a stake from this account</span></div>
+  </section>
+  <div class="panel pf" id="pf-tbl" hidden><div class="ph"><h2>Positions</h2><span class="label">Newest first</span></div><div class="scroll-x"><table class="tbl">
+    <thead><tr><th scope="col">Market</th><th scope="col">State</th><th scope="col" class="r">On YES</th><th scope="col" class="r">On NO</th><th scope="col">Result</th><th scope="col" class="r">Claimable</th></tr></thead>
+    <tbody id="pf-body"></tbody>
+  </table></div></div>
+  <div class="panel pf" id="pf-demo"><div class="ph"><h2 id="pf-dh">What a position looks like</h2><span class="label" id="pf-dl">Sample: a real fork account</span></div><div id="pf-sample"></div><p class="note" id="pf-dn">Connect a wallet to see your own. Every market page has a button for test USDG. <a href="/markets">Pick a market</a></p></div>
+</div>
+</main>

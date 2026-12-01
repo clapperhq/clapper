@@ -1,0 +1,30 @@
+<body data-page="{{script}}" class="{{cls}}">
+<a class="skip" href="#main">Skip to content</a>
+<div class="bg" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i></div>
+<!--site:banner--><!--site:bar-->
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Clapper home">{{mark}}{{wordmark}}</a>
+    <div class="head-right">
+      <span class="forkpill" title="This build runs on a local anvil fork of Robinhood Chain mainnet with the real Chainlink feeds">Fork of chain 4663</span>
+      <span class="socials head-soc"><!--site:socials--></span>
+      <button class="kbtn" id="kopen" type="button">Search <kbd>Ctrl K</kbd></button>
+      <button class="btn ghost" id="connect" type="button">Connect</button>
+      <button class="btn ghost navtoggle" id="navtoggle" type="button" aria-controls="nav" aria-expanded="false">Menu</button>
+    </div>
+  </div>
+</header>
+<div class="app">
+<aside class="rail" id="nav"><nav aria-label="App">
+  <p class="label">Trade</p>
+  <a href="/overview"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h4.5v6H2.5zM9 2.5h4.5v3.5H9zM9 8h4.5v5.5H9zM2.5 10.5h4.5v3H2.5z"/></svg><span>Overview</span><kbd aria-hidden="true">G O</kbd></a>
+  <a href="/markets"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M6 2.9v10.2M9.8 2.8v10.4"/></svg><span>Markets</span><kbd aria-hidden="true">G M</kbd></a>
+  <a href="/create"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11"/></svg><span>Create</span><kbd aria-hidden="true">G C</kbd></a>
+  <a href="/portfolio"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 5h11v8.5h-11zM6 5V2.5h4V5M2.5 8.5h11"/></svg><span>Portfolio</span><kbd aria-hidden="true">G P</kbd></a>
+  <p class="label">Read</p>
+  <a href="/activity"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8h3l2-5 3 10 2-5h3"/></svg><span>Activity</span><kbd aria-hidden="true">G A</kbd></a>
+  <a href="/status"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5V9M6.2 13.5V5.5M9.8 13.5V7.5M13.5 13.5v-11"/></svg><span>Status</span><kbd aria-hidden="true">G S</kbd></a>
+  <a href="/docs"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h6l3 3v8h-9zM9.5 2.5v3h3M5.5 8.5h5M5.5 11h5"/></svg><span>Docs</span><kbd aria-hidden="true">G D</kbd></a>
+  <a href="/rules"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11.5M4 13.5h8M2.5 4.5h11M4.5 4.5l-2 5h4zM11.5 4.5l-2 5h4z"/></svg><span>Rules</span></a>
+  <a href="/verify"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Verify</span></a>
+<span class="socials nav-soc"><!--site:socials--></span></nav><p class="rail-foot mono soft">Local fork<br><span id="rail-block">reading block</span></p></aside>

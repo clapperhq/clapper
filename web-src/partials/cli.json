@@ -1,0 +1,27 @@
+{
+ "at": "2026-12-01 02:30 UTC",
+ "market": {
+  "cmd": "clapper market 31",
+  "out": "        ### # # #             NVDA above 151.00\n     # # # # ##=======        market #31, open\n   ###########== = = =\n  ### # # # # = = =======     YES  235.00 USDG\n   # # ####======== = =       NO   305.00 USDG\n   ##### # = = = = = ===      ##########==============\n    # # # =============       43.5% YES\n      #====== = = = =         locks in 17h 29m\n       = = = = =\n            =\n\n  rule       YES if the first Chainlink round at or after 2026-12-01 21:00 UTC reads >= 151.00\n  settles    2026-12-01 21:00 UTC\n  pays       YES 2.25x, NO 1.74x"
+ },
+ "markets": {
+  "cmd": "clapper markets --open",
+  "out": " #31  NVDA above 151.00              #####=======  43.5% YES      540 USDG  locks in 17h 29m\n #35  BTC above 59,000.00            #####=======  45.2% YES      365 USDG  locks in 20h 29m\n #17  NVDA up 2%                     ######======  49.2% YES      256 USDG  locks in 2d 18h\n #32  TSLA above 413.00              ##########==  81.6% YES      245 USDG  locks in 17h 29m\n #37  BTC in 57,700.00 to 60,200.00  ######======  54.0% YES      185 USDG  locks in 20h 29m\n #44  PLTR above 171.50              ########====  70.6% YES      170 USDG  locks in 17h 29m\n #27  QQQ above 661.00               #######=====  54.8% YES      155 USDG  locks in 17h 29m\n #34  META above 632.00              #####=======  38.1% YES      105 USDG  locks in 17h 29m"
+ },
+ "quote": {
+  "cmd": "clapper quote 31 yes 10",
+  "out": "  market     #31 NVDA above 151.00\n  stake      10.00 USDG on YES\n  returns    22.00 USDG if YES wins, 0 if it loses\n  pool after 44.5% YES, fee 11.00 taken off"
+ },
+ "stake": {
+  "cmd": "clapper stake 31 no 25",
+  "out": "  market     #31 NVDA above 151.00\n  stake      25.00 USDG on NO\n  returns    41.95 USDG if NO wins, 0 if it loses\n  pool after 41.6% YES, fee 11.30 taken off\n  Dry run, nothing sent. Add --yes to send."
+ },
+ "settled": {
+  "cmd": "clapper market 4",
+  "out": "              ## ##           BTC in 59,200.00 to 60,500.00\n     ################         market #4, settled\n   ## ## ## ## ## ## #\n   ###### ## ## ## #=         YES  340.00 USDG\n    ##############====        NO   175.00 USDG\n  ## ## ## ## #= ======       ################========\n    # ## ## #= == == ==       66.0% YES\n      #####==========         YES won\n       #= == ==\n\n  rule       YES if 59,200.00 <= settle price < 60,500.00\n  settles    2026-11-30 00:00 UTC\n  pays       YES 1.48x, NO 2.88x\n  round      18446744073709554183, 2026-11-30 00:58 UTC"
+ },
+ "status": {
+  "cmd": "clapper status",
+  "out": "     ___\n ___|   |   CLAPPER\n|   |   |   pool markets, settled by Chainlink\n|___|   |\n    |___|\n\n  server     http://127.0.0.1:5360, up 39 min\n  fork       block 126,853,132, 2026-12-01 02:30 UTC\n  mainnet    block 127,004,600\n  markets    27 open, 4 settled, 19 void\n  pools      2,096.00 test USDG live\n  feeds      20 of 20 live\n  keeper     no error"
+ }
+}

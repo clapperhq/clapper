@@ -1,0 +1,45 @@
+<main id="main">
+<div class="wrap">
+  <section class="page-head" aria-labelledby="r-h">
+    <h1 id="r-h">House <em class="it">rules.</em></h1>
+    <p>Running on a mainnet fork until launch. Green numbers are read from the contracts when this page opens. The rest is what the <a href="/source/ClapperMarkets.sol">Solidity</a> does.</p>
+  </section>
+  <p class="mono soft" id="r-state" role="status">Reading the contracts</p>
+
+  <section class="rule" aria-labelledby="r1"><h2 id="r1">Open</h2><div>
+    <p>Anyone opens a market on one of <b data-r="feeds">…</b> Chainlink feeds. The list was fixed when the contract was deployed.</p>
+    <p>Staking has to lock before the settle time. The settle time sits between <b data-r="min">reading</b> and <b data-r="max">reading</b> after creation.</p>
+    <dl class="kv"><dt>ABOVE</dt><dd>YES if settle price &gt;= strike</dd><dt>MOVE_UP</dt><dd>YES if settle price &gt;= open price x (1 + move). The open price is the feed round that is current at creation.</dd><dt>RANGE</dt><dd>YES if low &lt;= settle price &lt; high</dd></dl>
+  </div></section>
+
+  <section class="rule" aria-labelledby="r2"><h2 id="r2">Stake</h2><div>
+    <p>Stake USDG on YES or NO, <b data-r="stake">…</b> USDG or more, as often as you like until lock. A stake stays in the pool until the market ends.</p>
+    <p>Odds are the pool ratio. They move with every stake, so the payout you see before lock is an estimate.</p>
+  </div></section>
+
+  <section class="rule" aria-labelledby="r3"><h2 id="r3">Lock and settle</h2><div>
+    <p>At lock time staking stops. From settle time, anyone calls settle with the first Chainlink round published at or after it. The contract checks that the round before it is earlier, across Chainlink phase changes too.</p>
+    <p>The keeper opens scheduled markets with a lock one hour before settle time; weekly moves lock a day before. Stocks and ETFs settle after the New York close, 21:00 UTC in winter and 20:00 UTC in summer. Crypto settles after 00:00 UTC.</p>
+  </div></section>
+
+  <section class="rule" aria-labelledby="r4"><h2 id="r4">Pay out</h2><div>
+    <p>A settled market takes <b data-r="fee">…</b> of the whole pool. The winning side splits the rest in proportion to its stakes. The last winner to claim receives the rounding dust.</p>
+    <p>When most of the pool is on the winning side, the fee can be larger than the winnings and a winner can get back less than the stake. The stake panel shows that before you sign.</p>
+    <p>Claims never expire.</p>
+  </div></section>
+
+  <section class="rule" aria-labelledby="r5"><h2 id="r5">Void</h2><div>
+    <p>A void market refunds every stake in full and takes no fee. A market voids when one side is empty at lock, when the first round lands more than <b data-r="stale">reading</b> after settle time, or when the feed answers zero or less.</p>
+    <p>Some feeds publish rarely. The market page says so before you stake.</p>
+  </div></section>
+
+  <section class="rule" aria-labelledby="r6"><h2 id="r6">Fees</h2><div>
+    <p>Fees go to ClapperFeeReserve, which holds <b data-r="reserve">…</b> USDG on the fork. It has no withdraw function. Fees accumulate here; buy and burn turns on at launch.</p>
+    <p>The deployer sets the $CLAPPER address and swap route one time. After that nobody can change them. Token status: <b data-r="token">…</b> $CLAPPER address: <!--site:ca--></p>
+  </div></section>
+
+  <section class="rule" aria-labelledby="r7"><h2 id="r7">What can go wrong</h2><div>
+    <p>Settlement depends on Chainlink. A wrong round that Chainlink publishes settles the market. The contracts have tests and no outside audit. They are not deployed on mainnet.</p>
+  </div></section>
+</div>
+</main>

@@ -1,0 +1,188 @@
+<main id="main">
+<section class="hero" aria-labelledby="hero-h">
+  <p class="ref l label">Ref CLP-MK-01<br>Scale 1:1 Rev A</p>
+  <p class="ref r label">Fig. 01 The orb<br>Eleven slices, two pools</p>
+  <div class="orb-a stage" id="stage" data-pose="whole" data-scale=".86" role="button" tabindex="0" aria-pressed="false" aria-label="The orb. Drag or use the arrow keys to spin it, click or press Enter to split it into YES and NO.">
+    <img src="/img/orb-whole.webp" width="760" height="760" alt="" draggable="false" fetchpriority="high">
+  </div>
+  <dl class="calls l" id="side" aria-label="One live market">
+    <div><dt class="label">Market</dt><dd id="sd-kind">reading</dd></div>
+    <div><dt class="label">Strike</dt><dd id="sd-strike">reading</dd></div>
+    <div><dt class="label">Locks in</dt><dd id="sd-lock">reading</dd></div>
+  </dl>
+  <dl class="calls r" aria-label="Its pools">
+    <div><dt class="label">YES pool</dt><dd class="yes" id="sd-yes">reading</dd></div>
+    <div><dt class="label">NO pool</dt><dd class="no" id="sd-no">reading</dd></div>
+    <div><dt class="label">Live price</dt><dd id="sd-px">reading</dd></div>
+  </dl>
+  <div class="hero-copy">
+    <h1 id="hero-h">Call the <em class="it">close</em>.</h1>
+    <p class="lede">Pool markets on stocks, ETFs and crypto. Stake YES or NO, Chainlink settles it, winners split the pool.</p>
+    <div class="ctas">
+      <a class="btn" href="/markets">Open markets</a>
+      <a class="textlink" href="#settle">How settling works</a>
+      <span class="socials"><!--site:socials--></span>
+    </div>
+    <!--site:honesty-->
+    <p class="mono soft hero-live" id="sd-title">Reading one live market</p>
+  </div>
+</section>
+<div class="tape" aria-label="Chainlink prices on Robinhood Chain"><div class="tape-track" id="tape"><span class="tape-item"><b>Chainlink</b><span>loading feeds</span></span></div></div>
+<section class="stats" aria-label="Live numbers"><div class="wrap">
+  <div class="stat"><span class="label">Open markets</span><b class="num" id="st-open" data-num="openMarkets">.</b><p>taking stakes right now <a class="src" data-src="openMarkets" href="/api/v1/sources">source</a></p></div>
+  <div class="stat"><span class="label">In live pools</span><b class="num" id="st-staked" data-num="stakedLive">.</b><p>test USDG, from fork accounts <a class="src" data-src="stakedLive" href="/api/v1/sources">source</a></p></div>
+  <div class="stat"><span class="label">Settled</span><b class="num" id="st-settled" data-num="settled">.</b><p>on real Chainlink rounds <a class="src" data-src="settled" href="/api/v1/sources">source</a></p></div>
+  <div class="stat"><span class="label">Feeds live</span><b class="num" id="st-feeds" data-num="feedsLive">.</b><p>checked on chain 4663 <a class="src" data-src="feedsLive" href="/api/v1/sources">source</a></p></div>
+</div></section>
+<div class="marquee" aria-hidden="true"><div><span>Call the close<i></i></span><span>Chainlink settles<i></i></span><span>Winners split the pool<i></i></span><span>Call the close<i></i></span><span>Chainlink settles<i></i></span><span>Winners split the pool<i></i></span></div></div>
+<div class="hatch" aria-hidden="true"></div>
+
+<section class="sec" id="markets" aria-labelledby="mk-h"><div class="wrap">
+  <div class="sec-no label"><b>[ 02 / 10 ]</b> SEC-02 // Markets</div>
+  <div class="sec-top short"><h2 id="mk-h">Every market, <em class="it">one orbit.</em></h2><p class="lead">A dot per asset. Its ring is the YES and NO split, its size is the pool.</p></div>
+  <div class="orbit" id="orbit">
+    <svg class="rings" id="rings" viewBox="-600 -376 1200 784" role="group" aria-label="Live markets by asset class">
+      <g class="tracks"><ellipse rx="290" ry="160"/><ellipse rx="425" ry="250"/><ellipse rx="560" ry="335"/></g>
+      <g id="ring-dots"></g>
+    </svg>
+    <div class="orb-a orbit-orb" data-pose="louvre" data-scale=".5" data-bow=".27" data-early=".75"><img src="/img/orb-louvre.webp" width="760" height="760" alt="" loading="lazy"></div>
+    <ul class="orbit-key label"><li>Inner: crypto, 24/7</li><li>Middle: ETFs, US close</li><li>Outer: stocks, US close</li></ul>
+    <div class="orbit-tip" id="orbit-tip" hidden></div>
+  </div>
+  <div class="list-head"><h3>Closing next</h3><a class="src" data-src="markets" href="/api/v1/markets">source</a><a class="textlink" href="/markets">View all markets</a></div>
+  <div class="mlist" id="ring-list"></div>
+</div></section>
+
+<section class="sec" id="engine" aria-labelledby="kd-h"><div class="wrap">
+  <div class="sec-top"><div class="sec-no label"><b>[ 03 / 10 ]</b> SEC-03 // Engine</div><h2 id="kd-h">Five ways to ask <em class="it">one question.</em></h2><p class="lead">The same pool and the same settle rule sit under each of them.</p></div>
+  <p class="fig label">Fig. 03<br>Fanned out, one slice per outcome</p>
+  <div class="orb-a sec-orb" data-pose="fan"><img src="/img/orb-fan.webp" width="760" height="760" alt="" loading="lazy"></div>
+  <div class="tools">
+    <a class="tool" href="/markets?kind=ABOVE"><svg viewBox="0 0 120 64" aria-hidden="true"><path class="d" d="M0 40H120"/><path d="M2 54L24 44L44 50L66 30L88 36L118 12"/><circle cx="118" cy="12" r="3"/></svg><h3>Daily close</h3><p>At or above the strike at the close. The keeper opens one per feed, next to the current price.</p><span class="ex" id="ex-above">reading a live one</span></a>
+    <a class="tool" href="/markets?kind=MOVE_UP"><svg viewBox="0 0 120 64" aria-hidden="true"><path class="d" d="M0 52H120M0 16H120"/><path d="M2 52C40 52 70 40 118 16"/><circle cx="118" cy="16" r="3"/></svg><h3>Weekly move</h3><p>Up 2% from the round that was current when the market opened, by the last close of the week.</p><span class="ex" id="ex-move">reading a live one</span></a>
+    <a class="tool" href="/markets?kind=RANGE"><svg viewBox="0 0 120 64" aria-hidden="true"><path class="d" d="M0 18H120M0 46H120"/><path d="M2 40L22 30L46 38L70 24L92 34L118 30"/><circle cx="118" cy="30" r="3"/></svg><h3>Range</h3><p>Lands inside a band at settle time. The low counts as inside, the high does not.</p><span class="ex" id="ex-range">reading a live one</span></a>
+    <a class="tool" href="/create"><svg viewBox="0 0 120 64" aria-hidden="true"><path class="d" d="M0 32H120M60 0V64"/><circle cx="60" cy="32" r="18"/><path d="M60 23V41M51 32H69"/></svg><h3>Your own</h3><p>Any verified feed, any of the three kinds, with lock and settle times you choose.</p><span class="ex">Three steps on the create page</span></a>
+    <div class="tool tool-cli"><div><h3>A terminal</h3><p>The clapper package reads, quotes, stakes and claims. Sends are dry runs until you add --yes.</p><a class="textlink" href="/docs/cli">CLI and SDK</a></div><pre class="term" tabindex="0" aria-label="Captured output of clapper market">{{cli_home}}</pre></div>
+  </div>
+</div></section>
+
+<section class="sec" id="settle" aria-labelledby="st-h"><div class="wrap">
+  <div class="sec-top"><div class="sec-no label"><b>[ 04 / 10 ]</b> SEC-04 // Market anatomy</div><h2 id="st-h">Create, stake, <em class="it">settle.</em></h2><p class="lead" id="sy-sub">One transaction each. Replayed from a real market on the fork run.</p></div>
+  <div class="orb-a sec-orb" data-pose="split"><img src="/img/orb-split.webp" width="760" height="760" alt="" loading="lazy"></div>
+  <div class="story">
+    <div class="story-pin" id="pin">
+      <div class="clock"><span id="pin-q">Loading</span><b id="pin-t" class="num">.</b></div>
+      <div class="pin-pool"><div class="poolbar" id="pin-bar"><span class="none">Empty pool</span></div></div>
+      <ul class="story-feed" id="pin-feed"></ul>
+      <div class="pin-out"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><path d="M22 2v40M14 4v36M30 4v36"/></svg><span id="pin-out-t">Waiting for settle time</span></div>
+    </div>
+    <div class="story-steps">
+      <div class="story-step" data-step="0"><h3>Create</h3><p>A question, a feed and two times. Two empty pools open.</p><span class="fact" id="f0">.</span></div>
+      <div class="story-step" data-step="1"><h3>Stake</h3><p>USDG on YES or NO. Every stake moves the odds.</p><span class="fact" id="f1">.</span></div>
+      <div class="story-step" data-step="2"><h3>Lock</h3><p>Staking stops an hour before the close. Pools are final.</p><span class="fact" id="f2">.</span></div>
+      <div class="story-step" data-step="3"><h3>Settle and claim</h3><p>Anyone submits the first Chainlink round after settle time. Winners claim their share.</p><span class="fact" id="f3">.</span></div>
+    </div>
+  </div>
+  <div class="reads">
+    <div class="tabs" role="tablist" aria-label="Market kind">
+      <button role="tab" aria-selected="true" aria-controls="an-panel" data-kind="ABOVE" id="tab-above">Daily close</button>
+      <button role="tab" aria-selected="false" aria-controls="an-panel" data-kind="MOVE_UP" id="tab-move">Weekly move</button>
+      <button role="tab" aria-selected="false" aria-controls="an-panel" data-kind="RANGE" id="tab-range">Range</button>
+    </div>
+    <div class="anatomy" id="an-panel" role="tabpanel" aria-labelledby="tab-above" aria-live="polite">
+      <div><h3>What the contract reads</h3><dl class="kv" id="an-reads"><dt>feed</dt><dd>Loading the last settled market</dd></dl></div>
+      <div><h3>What decides the winner</h3><p class="soft" id="an-rule">.</p><div class="verdict" id="an-verdict">.</div><dl class="kv" id="an-pay"></dl></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="downside" aria-labelledby="dn-h"><div class="wrap">
+  <div class="sec-top"><div class="sec-no label"><b>[ 05 / 10 ]</b> SEC-05 // Downside</div><h2 id="dn-h">The wrong side <em class="it">loses all of it.</em></h2><p class="lead">Move the slider and read what 10 USDG does in a 1,000 USDG pool. Arithmetic, no live pool.</p></div>
+  <div class="orb-a sec-orb" data-pose="split"><img src="/img/orb-split.webp" width="760" height="760" alt="" loading="lazy"></div>
+  <div class="calc">
+    <div class="calc-in"><label for="dn-r">YES share of the pool <b class="num" id="dn-v">60%</b></label><input id="dn-r" type="range" min="1" max="99" value="60"><div class="poolbar big" id="dn-bar" aria-hidden="true"></div></div>
+    <dl class="calc-out"><div><dt>You staked YES, YES wins</dt><dd class="num yes" id="dn-w">.</dd></div><div><dt>You staked YES, NO wins</dt><dd class="num no">0.00</dd></div><div><dt>The market voids</dt><dd class="num">10.00</dd></div></dl>
+  </div>
+  <ul class="risks">
+    <li><h3>You can win and get back less</h3><p>When nearly everyone is on your side, the <span data-num="feePct">2%</span> fee is larger than your share of the losing pool. Push the slider to 99 to see it.</p></li>
+    <li><h3>Odds move until lock</h3><p>The payout you see is an estimate. Stakes that land after yours change it.</p></li>
+    <li><h3>A feed can be late or wrong</h3><p>No round within 6 hours of settle time voids the market. A wrong round that Chainlink publishes settles it.</p></li>
+    <li><h3>No outside audit</h3><p>The contracts have tests with full line and branch coverage. Nobody outside has audited them.</p></li>
+  </ul>
+</div></section>
+
+<section class="sec" id="rules" aria-labelledby="hr-h"><div class="wrap">
+  <div class="sec-top"><div class="sec-no label"><b>[ 06 / 10 ]</b> SEC-06 // House rules</div><h2 id="hr-h">Read the rules <em class="it">from the contract.</em></h2><p class="lead">This terminal calls the deployed contracts when you reach it.</p></div>
+  <div class="orb-a sec-orb" data-pose="louvre"><img src="/img/orb-louvre.webp" width="760" height="760" alt="" loading="lazy"></div>
+  <div class="house">
+    <pre class="term" id="term" tabindex="0" aria-live="polite"><span class="c">$ reading ClapperMarkets and ClapperFeeReserve</span></pre>
+    <div class="guards">
+      <div class="guard"><h3>No admin over funds</h3><p>No owner, no pause, no upgrade. Staked USDG leaves only through claim.</p><span class="mono" id="g-admin">.</span></div>
+      <div class="guard"><h3>Anyone can settle</h3><p>Pass the first round after settle time. A wrong round reverts.</p><span class="mono">settle(id, roundId)</span></div>
+      <div class="guard"><h3>Voids refund in full</h3><p>One empty side, or no round within 6 hours, and every stake comes back.</p><span class="mono" id="g-void">.</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="fair" aria-labelledby="fr-h"><div class="wrap">
+  <div class="sec-top"><div class="sec-no label"><b>[ 07 / 10 ]</b> SEC-07 // Parimutuel</div><h2 id="fr-h">Odds you <em class="it">can count.</em></h2><p class="lead">There is no house on the other side. The stakes are the odds.</p></div>
+  <div class="orb-a sec-orb" data-pose="fan"><img src="/img/orb-fan.webp" width="760" height="760" alt="" loading="lazy"></div>
+  <div class="toggle" role="group" aria-label="View">
+    <button type="button" aria-pressed="false" data-view="book">Bookmaker view</button>
+    <button type="button" aria-pressed="true" data-view="pool">Pool view</button>
+  </div>
+  <div class="fair-view"><p class="big" id="fair-text">Your odds are the pool ratio. The winning side splits the whole pool, minus 2%.</p><div><div class="poolbar big" id="fair-bar"></div><p class="mono soft mt" id="fair-src">Pools from a settled fork market.</p></div></div>
+  <div class="scroll-x"><table class="cmp">
+    <thead><tr><th scope="col">Question</th><th scope="col">Bookmaker</th><th scope="col">Clapper pool</th></tr></thead>
+    <tbody>
+      <tr><td>Who sets the odds</td><td>The house, with its margin built in</td><td>The stakes: YES pool against NO pool</td></tr>
+      <tr><td>Who you stake against</td><td>The house</td><td>Other people on the other side</td></tr>
+      <tr><td>House edge</td><td>Hidden inside the quoted price</td><td>A flat <span data-num="feePct">2%</span> of the pool, nothing on voids</td></tr>
+      <tr><td>Who settles</td><td>The house decides</td><td>Anyone, with the Chainlink round the contract checks</td></tr>
+      <tr><td>Can an admin move funds</td><td>Yes, it holds your balance</td><td>No function lets one</td></tr>
+      <tr><td>If nobody takes the other side</td><td>The house always does</td><td>The market voids and everyone is refunded</td></tr>
+    </tbody></table></div>
+</div></section>
+
+<section class="sec" id="roadmap" aria-labelledby="rd-h"><div class="wrap">
+  <div class="sec-top"><div class="sec-no label"><b>[ 08 / 10 ]</b> SEC-08 // Roadmap</div><h2 id="rd-h">What runs <em class="it">today.</em></h2><p class="lead">Each live line links to its proof.</p></div>
+  <div class="orb-a sec-orb" data-pose="louvre"><img src="/img/orb-louvre.webp" width="760" height="760" alt="" loading="lazy"></div>
+  <div class="road">
+    <div class="road-row"><h3>Live on the fork</h3><ul>
+      <li>Create, stake, settle, void, claim<a href="/docs#tests"><span data-num="forgePassed">.</span> forge tests</a></li>
+      <li><span data-num="feedCount">.</span> Chainlink feeds checked on chain<a href="/api/v1/feeds">feeds endpoint</a></li>
+      <li>Keeper opens and settles markets<a href="/status">keeper log</a></li>
+      <li>Browser wallet flow, start to claim<a href="/markets">markets</a></li>
+      <li>CLI and SDK<a href="/docs/cli">package docs</a></li>
+      <li>Settlements you can recompute<a href="/verify">verify one</a></li>
+      <li>Stake and settle stream<a href="/api/v1/events">events endpoint</a></li>
+    </ul></div>
+    <div class="road-row"><h3>Next, on mainnet</h3><ul><li>Deploy both contracts on chain 4663<span class="st">Next</span></li><li>$CLAPPER launch, then setToken turns buy and burn on<span class="st">Next</span></li><li>Source verified on Blockscout<span class="st">Next</span></li></ul></div>
+    <div class="road-row"><h3>Planned</h3><ul><li>Earnings night markets, once an earnings calendar can be verified<span class="st">Later</span></li><li>More feeds as Chainlink adds them on Robinhood Chain<span class="st">Later</span></li></ul></div>
+  </div>
+  <!--site:board-->
+</div></section>
+
+<section class="sec" id="contracts" aria-labelledby="ct-h"><div class="wrap">
+  <div class="sec-top"><div class="sec-no label"><b>[ 09 / 10 ]</b> SEC-09 // Contracts</div><h2 id="ct-h">Two contracts, <em class="it">both immutable.</em></h2><p class="lead">Running on a mainnet fork until launch. Mainnet addresses appear at deploy.</p></div>
+  <div class="orb-a sec-orb" data-pose="stack"><img src="/img/orb-stack.webp" width="760" height="760" alt="" loading="lazy"></div>
+  <div class="netrow">
+    <section class="panel netcard" aria-labelledby="nc-h"><div class="ph"><h3 id="nc-h">Robinhood Chain, read now</h3><span class="tag" id="nc-live">Reading</span></div>
+      <dl><div><dt class="label">Block</dt><dd class="num" id="nc-block">.</dd></div><div><dt class="label">Gas price</dt><dd class="num" id="nc-gas">.</dd></div><div><dt class="label">Chain id</dt><dd class="num" id="nc-chain">.</dd></div><div><dt class="label">Updated</dt><dd class="num" id="nc-at">.</dd></div></dl>
+      <p class="mono soft"><span id="nc-src">Waiting for the first read.</span> <a class="src" href="/api/v1/network">source</a></p></section>
+    <section class="panel getcli" aria-labelledby="gc-h"><div class="ph"><h3 id="gc-h">Read it from a terminal</h3><a class="src" href="/docs/cli">CLI and SDK</a></div>
+      <p class="copyline"><code>npx --yes __ORIGIN__/download/clapper-0.1.0.tgz markets --open</code><button class="chip" type="button" data-copy="npx --yes __ORIGIN__/download/clapper-0.1.0.tgz markets --open">Copy</button></p>
+      <p class="mono soft">Lists the open markets. Node 18 or newer.</p></section>
+  </div>
+  <div class="scroll-x"><table class="tbl"><thead><tr><th scope="col">Name</th><th scope="col">Role</th><th scope="col">Network</th><th scope="col">Address</th><th scope="col">Source</th></tr></thead><tbody id="ct-body"><tr><td colspan="5" class="soft">Loading</td></tr></tbody></table></div>
+</div></section>
+
+<section class="final" aria-labelledby="fn-h"><div class="wrap">
+  <div class="sec-no label"><b>[ 10 / 10 ]</b> SEC-10 // Settled</div>
+  <div class="orb-a final-orb" data-pose="stack" data-scale=".62" data-early=".75"><img src="/img/orb-stack.webp" width="760" height="760" alt="" loading="lazy"></div>
+  <h2 id="fn-h">Pick a side <em class="it">before lock.</em></h2>
+  <p class="lead">If nobody takes the other one, you get it all back.</p>
+  <div class="ctas"><a class="btn" href="/markets">Open markets</a> <a class="textlink" href="/rules">Read the rules</a></div>
+</div></section>
+</main>
+<div class="hud label" id="hud" aria-hidden="true"><p>Drag the orb, click to split<br>Scroll to settle <span id="hud-s">000%</span></p><p class="r"><span id="hud-q">Featured market</span><br><span class="yes" id="hud-y">YES</span> <span class="no" id="hud-n">NO</span></p></div>

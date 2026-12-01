@@ -1,0 +1,29 @@
+{
+  "name": "Clapper",
+  "ticker": "CLAPPER",
+  "tagline": "Call the close.",
+  "one_liner": "Pool markets on stocks, ETFs and crypto. Pick a side, the closing bell settles it from Chainlink, winners split the pool.",
+  "chain": { "name": "Robinhood Chain", "id": 4663, "explorer": "https://robinhoodchain.blockscout.com" },
+  "settlement_asset": "USDG",
+  "fee": { "bps": 200, "use": "fee reserve that buys $CLAPPER and burns it once the token is live" },
+  "domain": "clappermarkets.com",
+  "x_handle": "clappermarkets",
+  "ca": "",
+  "ca_label": "Contract address appears here at launch",
+  "palette": {
+    "night": "#0F1513",
+    "night_deep": "#0A0E0D",
+    "bone": "#ECE6DA",
+    "bone_soft": "#A9A497",
+    "hairline": "#24302C",
+    "bronze": "#B8864B",
+    "verdigris": "#5E9C8A",
+    "down": "#B85C4B"
+  },
+  "type": {
+    "display": "Bricolage Grotesque (one italic Instrument Serif word per big headline)",
+    "text": "Bricolage Grotesque",
+    "mono": "Martian Mono"
+  },
+  "port": 5360
+}

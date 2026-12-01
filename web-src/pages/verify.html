@@ -1,0 +1,16 @@
+<main id="main">
+<div class="wrap">
+  <section class="ahead" aria-labelledby="v-h"><div><h1 id="v-h">Verify a settlement</h1><p>Your browser reads the market, the Chainlink round, the round before it and every stake over JSON-RPC, then computes the outcome and each payout again. Running on a mainnet fork until launch.</p></div></section>
+  <section class="panel" aria-label="Market"><form class="vf" id="v-form"><div class="field"><label for="v-id">Market id</label><input id="v-id" inputmode="numeric" autocomplete="off" required pattern="[0-9]{1,9}"></div><button class="btn" id="v-go">Recompute</button></form></section>
+  <div class="vf-cols">
+    <div>
+      <section class="panel" aria-live="polite"><div class="vf-head"><span id="v-q">Enter a settled market. The latest one is filled in.</span><b id="v-res"></b></div><ul class="chk" id="v-checks"></ul></section>
+      <section class="panel" id="v-pay" hidden aria-labelledby="v-ph"><div class="ph"><h2 id="v-ph">Payouts, recomputed from the Staked events</h2></div><div class="scroll-x"><table class="tbl"><thead><tr><th scope="col">Account</th><th scope="col" class="r">YES</th><th scope="col" class="r">NO</th><th scope="col" class="r">Payout</th><th scope="col">Contract says</th></tr></thead><tbody id="v-rows"></tbody></table></div></section>
+    </div>
+    <aside>
+      <section class="panel" aria-labelledby="v-mh"><div class="ph"><h2 id="v-mh">The same round on mainnet</h2></div><div class="pb-in"><p class="soft" id="v-main">The fork could be lying to you. This panel compares it with Robinhood Chain mainnet, and gives you the call to run yourself.</p><dl class="kv" id="v-mkv"></dl><pre class="term" id="v-curl" tabindex="0" aria-label="Command that asks mainnet directly" hidden></pre><button class="btn ghost full mt" type="button" id="v-copy" hidden>Copy the command</button></div></section>
+      <section class="panel" aria-labelledby="v-sh"><div class="ph"><h2 id="v-sh">Settled markets</h2></div><div id="v-list"></div></section>
+    </aside>
+  </div>
+</div>
+</main>
